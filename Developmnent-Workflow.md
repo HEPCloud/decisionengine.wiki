@@ -38,6 +38,32 @@ Work on you branch, periodically rebase from master
  git rebase master 
 ```
 
+When ready to post, do 
+
+```
+git commit -a 
+```
+
+Post patch for review:
+
+```
+rbt post --guess-description --summary="summary" --testing-done="how I tested" --parent=master
+```
+The command will ask your username / password at reviewboard and will spit a string the URL of your
+review request. Cut&paste it into your browser. Finish review request by checking that diff looks good 
+(upper right corner tabs). Fill in necessary additions to Description and Testig. Add Group name "decisionengine"
+ under "Reviewers" and click "Publish"
+
+When review is approved. Do 
+
+``` 
+git rebase master
+git push <remote> HEAD 
+```
+(by <remote> I mean your own remote repo in GitHub) . Follow instructions of creating a pull request. I will merge it ASAP as it has already been reviewed. 
+
+Edit your RB request by adding commit message and mark it as submitted.  
+
 
 
 
