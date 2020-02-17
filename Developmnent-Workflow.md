@@ -50,7 +50,7 @@ Post patch for review:
 rbt post --guess-description --summary="summary" --testing-done="how I tested" --parent=master
 ```
 The command will ask your username / password at reviewboard and will spit the URL of your
-review request, e.g. https://fermicloud140.fnal.gov/reviews/r/<number>/
+review request, e.g. https://fermicloud140.fnal.gov/reviews/r/NUMBER/
 . Cut&paste it into your browser. Finish review request by checking that diff looks good 
 (upper right corner tabs). Fill in necessary additions to Description and Testig. Add Group name "decisionengine"
  under "Reviewers" and click "Publish"
