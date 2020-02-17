@@ -61,7 +61,7 @@ When review is approved.
 git rebase master
 git push <remote> HEAD 
 ```
-(by <remote> I mean your own remote repo in GitHub) . Follow instructions of creating a pull request. I will merge it ASAP as it has already been reviewed. 
+(by `<remote>` I mean your own remote repository in GitHub) . Follow instructions of creating a pull request. I will merge it ASAP as it has already been reviewed. 
 
 Edit your RB request by adding commit message and mark it as submitted.  
 
