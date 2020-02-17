@@ -11,7 +11,7 @@ Install RBTools
 yum install RBTools
 ```
 
-Edit `~/.reviweborc`
+Edit `~/.reviweboardrc`
 
 ```
 echo "REPOSITORY = \"git://github.com/HEPCloud/decisionengine.git\"" > ~/.reviewboardrc
