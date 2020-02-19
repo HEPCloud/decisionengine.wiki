@@ -55,6 +55,15 @@ review request, e.g. https://fermicloud140.fnal.gov/reviews/r/NUMBER/
 (upper right corner tabs). Fill in necessary additions to Description and Testig. Add Group name "decisionengine"
  under "Reviewers" and click "Publish"
 
+An e-mail be sent to members of "decisionengine" group, and someone will review the request. IF you need to modify
+your review. Commit the change locally and run 👍 
+
+```
+ rbt post  -r NUMBER  --parent=master
+```
+
+This will post another diff to https://fermicloud140.fnal.gov/reviews/r/NUMBER. Visit the page furnish it with details of your new commit and click publish. 
+
 When review is approved. 
 
 ``` 
