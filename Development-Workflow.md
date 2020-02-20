@@ -47,7 +47,7 @@ git commit -a
 Post patch for review:
 
 ```
-rbt post --guess-description --summary="summary" --testing-done="how I tested" --parent=master
+rbt post --guess-description --summary="summary" --testing-done="how I tested" --parent=master --disable-ssl-verification
 ```
 The command will ask your username / password at reviewboard and will spit the URL of your
 review request, e.g. https://fermicloud140.fnal.gov/reviews/r/NUMBER/
