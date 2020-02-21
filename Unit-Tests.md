@@ -1,3 +1,6 @@
+decisionenggine
+===============
+
 ```
 git clone https://github.com/HEPCloud/decisionengine
 
@@ -47,4 +50,54 @@ framework/util/tests/test_tsort.py::TestTsort::test_tsort PASSED
 
 =========================================================================================== FAILURES ============================================================================================
 
+```
+
+decisionengine_modules
+```
+git clone  https://:@hepcloud-git.fnal.gov:8443/hepcloud/decisionengine_modules.git
+cd decisionengine_modules
+pytest -v  --tb=native
+```
+
+Current status:
+
+```
+[root@fermicloud371 decisionengine_modules]# pytest -v  --tb=native
+====================================================================================== test session starts ======================================================================================
+platform linux2 -- Python 2.7.5 -- py-1.4.32 -- pytest-2.7.0 -- /usr/kerberos/bin/python
+rootdir: /root/tests/decisionengine_modules, inifile: 
+collected 58 items / 14 errors 
+
+tests/test_AwsBurnRate.py::TestAwsBurnRate::test_produces PASSED
+tests/test_AwsBurnRate.py::TestAwsBurnRate::test_transform PASSED
+tests/test_GCEFigureOfMerit_publisher.py::TestGCEFigureOfMeritPublisher::test_consumes PASSED
+tests/test_GCEFigureOfMerit_publisher.py::TestGCEFigureOfMeritPublisher::test_graphite_context PASSED
+tests/test_GCEPricePerformance_publisher.py::TestGCEPricePerformancePublisher::test_consumes PASSED
+tests/test_GCEPricePerformance_publisher.py::TestGCEPricePerformancePublisher::test_graphite_context PASSED
+tests/test_GCEResourceLimits.py::TestGCEResourceLimits::test_produces FAILED
+tests/test_GCEResourceLimits.py::TestGCEResourceLimits::test_acquire FAILED
+tests/test_NerscAllocationInfo.py::TestNerscAllocationInfo::test_produces FAILED
+tests/test_NerscAllocationInfo.py::TestNerscAllocationInfo::test_acquire FAILED
+tests/test_NerscFigureOfMerit.py::TestNerscFigureOfMerit::test_produces PASSED
+tests/test_NerscFigureOfMerit.py::TestNerscFigureOfMerit::test_transform FAILED
+tests/test_NerscFigureOfMerit_publisher.py::TestNerscFigureOfMeritPublisher::test_consumes PASSED
+tests/test_NerscFigureOfMerit_publisher.py::TestNerscFigureOfMeritPublisher::test_graphite_context PASSED
+tests/test_factory_client.py::TestFactoryClientManifests::test_produces PASSED
+tests/test_factory_client.py::TestFactoryClientManifests::test_acquire FAILED
+tests/test_factory_client.py::TestFactoryClientManifests::test_acquire_live PASSED
+tests/test_factory_client.py::TestFactoryClientManifests::test_acquire_bad PASSED
+tests/test_factory_entries.py::TestFactoryEntries::test_produces PASSED
+tests/test_factory_entries.py::TestFactoryEntries::test_acquire FAILED
+tests/test_factory_entries.py::TestFactoryEntries::test_acquire_live PASSED
+tests/test_factory_entries.py::TestFactoryEntries::test_acquire_bad FAILED
+tests/test_factory_global.py::TestFactoryGlobalManifests::test_produces PASSED
+tests/test_factory_global.py::TestFactoryGlobalManifests::test_acquire FAILED
+tests/test_factory_global.py::TestFactoryGlobalManifests::test_acquire_live PASSED
+tests/test_factory_global.py::TestFactoryGlobalManifests::test_acquire_bad PASSED
+tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_order_resources FAILED
+tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_eligible_resources FAILED
+tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_eligible_resources_with_constraints FAILED
+tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_eligible_resources_with_constraints_limit FAILED
+tests/test_grid_figure_of_merit.py::TestGridFigureOfMerit::test_eligible_resources_with_constraints PASSED
+tests/test_htcondor_query.py::TestCondorQ::test_condorq_live [root@fermicloud371 decisionengine_modules]# 
 ```
