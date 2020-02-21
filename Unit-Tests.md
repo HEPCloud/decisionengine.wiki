@@ -1,7 +1,8 @@
-decisionenggine
-===============
+Decisionengine framework
+========================
 
 ```
+cd
 git clone https://github.com/HEPCloud/decisionengine
 
 export PYTHONPATH=`pwd`
@@ -20,6 +21,7 @@ pytest -v --tb=native
 ```
 
 Current status:
+
 ```
 [root@fermicloud371 decisionengine]# pytest -v  --tb=native
 ====================================================================================== test session starts ======================================================================================
@@ -52,8 +54,13 @@ framework/util/tests/test_tsort.py::TestTsort::test_tsort PASSED
 
 ```
 
-decisionengine_modules
+Decisionengine_modules
+======================
+
+
 ```
+cd
+
 git clone  https://:@hepcloud-git.fnal.gov:8443/hepcloud/decisionengine_modules.git
 cd decisionengine_modules
 pytest -v  --tb=native
