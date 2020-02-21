@@ -3,9 +3,7 @@ git clone https://github.com/HEPCloud/decisionengine
 
 export PYTHONPATH=`pwd`
 
-cd  decisionengine
-cd framework/logicengine
-cd cxx
+cd  decisionengine/framework/logicengine/cxx
 mkdir build
 cd build
 cmake ..
