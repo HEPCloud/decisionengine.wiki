@@ -24,7 +24,8 @@ Edit `~/.gitconfig` by adding:
         url = https://fermicloud140.fnal.gov/reviews
 ```
 
-Suggested development cycle: 
+Suggested development cycle 
+===========================
 
 ```
  git clone https://github.com/HEPCloud/decisionengine
