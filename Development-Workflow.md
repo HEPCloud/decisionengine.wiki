@@ -64,7 +64,7 @@ review request, e.g. https://fermicloud140.fnal.gov/reviews/r/NUMBER/
  under "Reviewers" and click "Publish"
 
 An e-mail be sent to members of "decisionengine" group, and someone will review the request. IF you need to modify
-your review. Commit the change locally and run 👍 
+your review. Commit the change locally and run:
 
 ```
  rbt post  -r NUMBER  --parent=master
