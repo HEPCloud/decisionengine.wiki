@@ -6,11 +6,9 @@ Install postgresql
 Default postgresql installed on RH7 is 9.2 which is outdated. Suggest to remove it and install 11 instead :+1: 
 
 1. Remove old postgresql
-
 ```
 yum erase -y postgresql*
 ```   
-
 1. Install postgresql 11 
 
 ```
