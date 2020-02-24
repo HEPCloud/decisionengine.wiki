@@ -84,3 +84,7 @@ cat decision_engine.conf
 
 Start decision engine
 =====================
+
+```
+systemctl start decisionengine
+```
