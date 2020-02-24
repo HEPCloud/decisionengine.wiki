@@ -10,6 +10,7 @@ Install RBTools
 ```
 yum install RBTools
 ```
+Optionally (convenient if you work w/ the same repo all the time):
 
 Edit `~/.reviweboardrc`
 
@@ -48,7 +49,7 @@ git commit -a
 Post patch for review:
 
 ```
-rbt post --guess-description --summary="summary" --testing-done="how I tested" --parent=master --disable-ssl-verification
+rbt post --guess-description --summary="summary" --testing-done="how I tested" --disable-ssl-verification
 ```
 
 If you do not wish to have pre-set default in `~/.reviewboardrc` or `~/.gitconfig`, then include repository on the command line: 
@@ -57,7 +58,7 @@ If you do not wish to have pre-set default in `~/.reviewboardrc` or `~/.gitconfi
 rbt post -d --server=https://fermicloud140.fnal.gov/reviews/ --guess-description --summary="ModuleName: patch description"  --repository-url=git://github.com/HEPCloud/decisionengine.git
 ```
 
-The command will ask your username / password at reviewboard and will spit the URL of your
+The command will ask your username / password at reviewboard and will give the URL of your
 review request, e.g. https://fermicloud140.fnal.gov/reviews/r/NUMBER/
 . Cut&paste it into your browser. Finish review request by checking that diff looks good 
 (upper right corner tabs). Fill in necessary additions to Description and Testig. Add Group name "decisionengine"
@@ -67,7 +68,13 @@ An e-mail be sent to members of "decisionengine" group, and someone will review 
 your review. Commit the change locally and run:
 
 ```
- rbt post  -r NUMBER  --parent=master
+ rbt post  -r NUMBER   
+```
+
+or 
+
+```
+rbt post  -r NUMBER --server=https://fermicloud140.fnal.gov/reviews/ --repository-url=git://github.com/HEPCloud/decisionengine.git
 ```
 
 This will post another diff to https://fermicloud140.fnal.gov/reviews/r/NUMBER. Visit the page furnish it with details of your new commit and click publish. 
