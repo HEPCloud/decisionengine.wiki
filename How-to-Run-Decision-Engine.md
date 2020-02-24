@@ -39,6 +39,7 @@ systemctl enable postgresql-11
 > host    all             all             ::1/128                 trust
 ```
 (that is setting authentication method is `trust`) 
+
 6. start database 
 ```
 systemctl start postgresql-11
@@ -51,3 +52,35 @@ createdb -U postgres decisionengine
 ```
 psql -U postgres decisionengine -f /usr/lib/python2.7/site-packages/decisionengine/framework/dataspace/datasources/postgresql.sql
 ```
+10. configure database connection. Check 
+```
+/etc/decisionengine/decision_engine.conf
+```
+for above steps it would look like this:
+```
+cat decision_engine.conf
+{
+    'logger' : {'log_file': '/var/log/decisionengine/decision_engine_log',
+                'max_file_size': 200*1000000,
+                'max_backup_count': 6,
+            },
+
+    'dataspace': {
+        'datasource' : {
+           'module' : 'decisionengine.framework.dataspace.datasources.postgresql',
+	   'name' : 'Postgresql',
+	   'config' : {
+	      'user' : 'postgres',
+	      'blocking' : True,
+	      'host' : 'localhost',
+	      'database' : 'decisionengine',
+	      'maxconnections' : 100,
+	      'maxcached' : 10,
+            },
+	   },
+    },
+}
+```
+
+Start decision engine
+=====================
