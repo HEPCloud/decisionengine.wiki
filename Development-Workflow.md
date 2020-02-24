@@ -118,7 +118,7 @@ Fix conflicts if any
 git push <remote> HEAD
 ```
 
-Proceed to Web interface and create pull request against `<branch>`. <remote> is the name of your remote repository. For instance in my case:
+Proceed to Web interface and create pull request against `<branch>`. `<remote>` is the name of your remote repository. For instance in my case:
 
 ```
 [litvinse@orbis decisionengine]$ git remote -v 
