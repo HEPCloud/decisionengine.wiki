@@ -17,7 +17,7 @@ yum install -y postgresql11 postgresql11-server
 3. Enable postgresql 
 ```
 systemctl enable postgresql-11
-``
+```
 4. Init db 
 ```
  /usr/pgsql-11/bin/postgresql-11-setup initdb
