@@ -67,13 +67,34 @@ This will post another diff to https://fermicloud140.fnal.gov/reviews/r/NUMBER. 
 When review is approved. 
 
 ``` 
+git checkout <my branch>
 git rebase master
-git push <remote> HEAD 
+git checkout master 
+git merge --squash <my branch>
+git commit -a 
 ```
-(by `<remote>` I mean your own remote repository in GitHub) . Follow instructions of creating a pull request. I will merge it ASAP as it has already been reviewed. 
+Above command normally opens commit message edit dialog. When writing commit message I suggest:
 
-Edit your RB request by adding commit message and mark it as submitted.  
+   1. Remove all intermediate commit messages you might have made while developing your patch
+   1. Use concise statement to summarize patch. 
+   1. Write details in the next line
+   1. add reference to rebview board?. 
 
+Here is an example:  
+
+```
+decisionengine/logicengine: python3 compliance changes 
+
+Replaced string.join() where appropriate 
+
+  RB : https://fermicloud140.fnal.gov/reviews/r/NUMBER/
+
+```  
+Then push to the remote:
+
+``
+git push origin HEAD 
+```
 
 
 
