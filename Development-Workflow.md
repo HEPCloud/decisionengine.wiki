@@ -67,6 +67,8 @@ This will post another diff to https://fermicloud140.fnal.gov/reviews/r/NUMBER. 
 When review is approved. 
 
 ``` 
+git checkout master
+git pull 
 git checkout <my branch>
 git rebase master
 git checkout master 
@@ -92,11 +94,39 @@ Replaced string.join() where appropriate
 ```  
 Then push to the remote:
 
-``
+```
 git push origin HEAD 
 ```
 
+Bug fixes to frozen branch
+==========================
 
+Assumption is: you have fixed the bug and pushed it to master using above procedure. Now we need to 
+have a "production" branch patched. 
+
+```
+git checkout <branch>
+git pull <branch>
+git checkout -b fix/<branch>/<rb number>
+git cherry-pick -x <HASH of the bugix commit to master>
+```
+
+Fix conflicts if any 
+
+```
+git push <remote> HEAD
+```
+
+Proceed to Web interface and create pull request against `<branch>`. <remote> is the name of your remote repository. For instance in my case:
+
+```
+[litvinse@orbis decisionengine]$ git remote -v 
+litvinse	git@github.com:DmitryLitvintsev/decisionengine.git (fetch)
+litvinse	git@github.com:DmitryLitvintsev/decisionengine.git (push)
+origin	https://github.com/HEPCloud/decisionengine (fetch)
+origin	https://github.com/HEPCloud/decisionengine (push)
+```
+The name of remote repository is `litvinse`. 
 
  
 
