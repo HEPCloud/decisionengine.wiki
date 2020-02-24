@@ -9,9 +9,8 @@ git clone https://github.com/HEPCloud/decisionengine
 
 export PYTHONPATH=`pwd`
 
-cd  decisionengine/framework/logicengine/cxx
-mkdir build
-cd build
+mkdir decisionengine/framework/logicengine/cxx/build
+cd decisionengine/framework/logicengine/cxx/build
 cmake ..
 make -j <number> # say number of CPUs on your box
 cd ../../
