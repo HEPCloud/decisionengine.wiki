@@ -39,16 +39,15 @@ systemctl enable postgresql-11
 > host    all             all             ::1/128                 trust
 ```
 (that is setting authentication method is `trust`) 
-1. start database 
+6. start database 
 ```
 systemctl start postgresql-11
 ```
-1. create decisionengine 
+7. create decisionengine 
 ```
 createdb -U postgres decisionengine
 ```
-1. create database schema
-
+8. create database schema
 ```
 psql -U postgres decisionengine -f /usr/lib/python2.7/site-packages/decisionengine/framework/dataspace/datasources/postgresql.sql
 ```
