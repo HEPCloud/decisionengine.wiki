@@ -2,6 +2,15 @@
 
 commits
 
+[f894b1d](https://github.com/HEPCloud/decisionengine/commit/f894b1d13acc9d5ba3759c5c5ba1533b09253b16)
+:   Skip unittest (#77)
+
+[632e64b](https://github.com/HEPCloud/decisionengine/commit/632e64b898cafd0db95fb0c7eecd31595ef19b2d)
+:   Add ipython
+
+[f681a79](https://github.com/HEPCloud/decisionengine/commit/f681a7957154114dae5ca551635a4fddb46437de)
+:   Make python 2.7 tests run on 1.1 branch
+
 [d6a32c0](https://github.com/HEPCloud/decisionengine/commit/d6a32c0ee35e1172cb3741a330f90590f4af28b5)
 :   implementation of data reaper (#75)
 
