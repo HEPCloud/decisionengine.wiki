@@ -197,4 +197,3 @@ commits
 [1d1d76f](https://github.com/HEPCloud/decisionengine/commit/1d1d76fd0b7a1bf485e959439d9cb2723835049e)
 :   prepare for python3
 
-mac-131313:decisionengine dmitrylitvintsev$ 
