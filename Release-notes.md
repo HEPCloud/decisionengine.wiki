@@ -1,5 +1,13 @@
 ## Release 1.1.0
 
+In this release:
+   * Fixed. https://github.com/HEPCloud/decisionengine_modules/issues/108 "Supply Postgres script to delete fields in main database before a certain date"
+   * significant code cleanup and pep8 compliance
+   * unit test work 
+   * CI (GitHub actions and Travis) is introduced
+   
+
+
 commits
 
 [f894b1d](https://github.com/HEPCloud/decisionengine/commit/f894b1d13acc9d5ba3759c5c5ba1533b09253b16)
