@@ -49,8 +49,10 @@ git commit -a
 Post patch for review:
 
 ```
-rbt post --guess-description --summary="summary" --testing-done="how I tested" --disable-ssl-verification
+rbt post --guess-description --summary="summary" --testing-done="how I tested"
 ```
+
+You may also want `--parent master` if you've pushed your commits to an upstream branch.
 
 If you do not wish to have pre-set default in `~/.reviewboardrc` or `~/.gitconfig`, then include repository on the command line: 
 
