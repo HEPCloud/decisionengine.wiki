@@ -12,8 +12,67 @@ In Python 3, classes implicitly inherit from `object`, so there is no need to do
 
 # Additions to the Google style guidelines
 
+## Getters/setters 
+
 In classes that maintain no invariants, use public instance variables, and do not write accessor (getter/setter) methods.
+
+## Private members/data 
 
 In classes that maintain one or more invariants, use a single underscore to mark data as private.
 While this is only a notational indication, not enforced by the Python interpreter, it makes it clear to the user
 what is intended for use outside the class, and what is not.
+
+## Imports 
+
+USE 
+
+```
+from decisionengine.framework.dataspace import dataspace
+```
+
+NOT
+
+```
+import decisionengine.framework.dataspace as dataspace
+```
+
+and NEVER 
+
+```
+from decisionengine.framework.dataspace import *
+```
+
+## Loops/conditional statements should not be one-liners:
+
+```
+if foo :
+  baz()
+
+for _ in range(10):
+  baz()
+
+```
+
+rather than:
+
+```
+if foo: baz()
+
+for _ in range(10): baz()
+
+```
+
+## Class names 
+
+CamelStyle class names. If class name should contain an acronym capitalize only the first letter, like so:
+
+```
+class GceBillingCalculator
+```
+
+## Produce/Consume key names:
+
+```
+PRODUCES = ["Gce_Burn_Rate"]
+```
+
