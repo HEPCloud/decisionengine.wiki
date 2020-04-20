@@ -24,25 +24,27 @@ what is intended for use outside the class, and what is not.
 
 ## Imports 
 
-USE 
+Do
 
 ```
 from decisionengine.framework.dataspace import dataspace
 ```
 
-NOT
+not
 
 ```
 import decisionengine.framework.dataspace as dataspace
 ```
 
-and NEVER 
+and never: 
 
 ```
 from decisionengine.framework.dataspace import *
 ```
 
 ## Loops/conditional statements should not be one-liners:
+
+Do: 
 
 ```
 if foo :
