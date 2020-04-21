@@ -83,3 +83,10 @@ class GceBillingCalculator
 PRODUCES = ["Gce_Burn_Rate"]
 ```
 
+as opposed to 
+
+```
+PRODUCES = ["GCE_Burn_Rate"]
+```
+
+
