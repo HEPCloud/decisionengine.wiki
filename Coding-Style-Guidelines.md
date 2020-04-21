@@ -42,7 +42,9 @@ and never:
 from decisionengine.framework.dataspace import *
 ```
 
-## Loops/conditional statements should not be one-liners:
+## Loops/conditional statements 
+
+Loops/conditional blocks should not be one-liners:
 
 Do: 
 
