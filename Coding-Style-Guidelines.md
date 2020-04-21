@@ -66,11 +66,14 @@ for _ in range(10): baz()
 
 ## Class names 
 
-CamelStyle class names. If class name should contain an acronym capitalize only the first letter, like so:
+Following PEP8 CamelStyle class names. No underscores. If class name should contain an acronym capitalize only the first letter, like so:
 
 ```
 class GceBillingCalculator
 ```
+
+(this is mostly for uniformity and better readability) 
+
 
 ## Produce/Consume key names:
 
