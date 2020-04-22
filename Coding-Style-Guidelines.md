@@ -44,7 +44,7 @@ from decisionengine.framework.dataspace import *
 
 ## Loops/conditional statements 
 
-Reinforcing [[https://google.github.io/styleguide/pyguide.html#314-statements][3.14]]. Generally only one statement per line. Loops/conditional blocks should not be one-liners:
+Reinforcing [3.14](https://google.github.io/styleguide/pyguide.html#314-statements). Generally only one statement per line. Loops/conditional blocks should not be one-liners:
 
 Do: 
 
