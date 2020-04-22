@@ -44,7 +44,7 @@ from decisionengine.framework.dataspace import *
 
 ## Loops/conditional statements 
 
-Loops/conditional blocks should not be one-liners:
+Generally only one statement per line. Loops/conditional blocks should not be one-liners:
 
 Do: 
 
