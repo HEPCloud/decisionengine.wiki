@@ -22,7 +22,7 @@ export PYTHONPATH=`pwd`
 
 mkdir decisionengine/framework/logicengine/cxx/build
 cd decisionengine/framework/logicengine/cxx/build
-cmake3 ..-DPYVER=3.6
+cmake3 .. -DPYVER=3.6
 make -j <number> # say number of CPUs on your box
 cd ../../
 ln -s cxx/build/ErrorHandler/RE.so 
@@ -30,8 +30,8 @@ ln -s cxx/build/ErrorHandler/libLogicEngine.so
 export LD_LIBRARY_PATH=`pwd`
 cd ../../
 #pytest -v --tb=native
-
 python3 -m pytest
+
 ==================================== test session starts =====================================
 platform linux -- Python 3.6.8, pytest-5.3.5, py-1.8.1, pluggy-0.13.1
 rootdir: /root/junjk/decisionengine
@@ -49,7 +49,8 @@ framework/util/tests/test_tsort.py .                                            
 ==================================== 26 passed in 23.86s =====================================
 ```
 
-
+Decisionengine_modules
+======================
 
 ### Prerequisites:
 In Addition to above installed packages
@@ -59,17 +60,7 @@ yum install condor
 pip3 install htcondor boto boto3 google_auth google-api-python-client gcs-oauth2-boto-plugin
 ```
 
-### test 
 
-cd
-git clone https://github.com/HEPCloud/decisionengine
-
-export PYTHONPATH=`pwd`
-
-mkdir decisionengine/framework/logicengine/cxx/build
-cd decisionengine/framework/logicengine/cxx/build
-cmake3 .. -DPYVER=3.6
-make -j <number> # say number of CPUs on your box
 cd ../../
 ln -s cxx/build/ErrorHandler/RE.so 
 ln -s cxx/build/ErrorHandler/libLogicEngine.so
@@ -109,50 +100,59 @@ Decisionengine_modules
 ```
 cd
 
-git clone  https://:@hepcloud-git.fnal.gov:8443/hepcloud/decisionengine_modules.git
-cd decisionengine_modules
-pytest -v  --tb=native
+git clone https://github.com/HEPCloud/decisionengine_modules
+python3 -m pytest decisionengine_modules
 ```
 
 Current status:
 
 ```
-[root@fermicloud371 decisionengine_modules]# pytest -v  --tb=native
-====================================================================================== test session starts ======================================================================================
-platform linux2 -- Python 2.7.5 -- py-1.4.32 -- pytest-2.7.0 -- /usr/kerberos/bin/python
-rootdir: /root/tests/decisionengine_modules, inifile: 
-collected 58 items / 14 errors 
+[root@fermicloud371 tmp]# python3 -m pytest decisionengine_modules
+==================================== test session starts =====================================
+platform linux -- Python 3.6.8, pytest-5.3.5, py-1.8.1, pluggy-0.13.1
+rootdir: /root/junjk
+collected 85 items                                                                           
 
-tests/test_AwsBurnRate.py::TestAwsBurnRate::test_produces PASSED
-tests/test_AwsBurnRate.py::TestAwsBurnRate::test_transform PASSED
-tests/test_GCEFigureOfMerit_publisher.py::TestGCEFigureOfMeritPublisher::test_consumes PASSED
-tests/test_GCEFigureOfMerit_publisher.py::TestGCEFigureOfMeritPublisher::test_graphite_context PASSED
-tests/test_GCEPricePerformance_publisher.py::TestGCEPricePerformancePublisher::test_consumes PASSED
-tests/test_GCEPricePerformance_publisher.py::TestGCEPricePerformancePublisher::test_graphite_context PASSED
-tests/test_GCEResourceLimits.py::TestGCEResourceLimits::test_produces FAILED
-tests/test_GCEResourceLimits.py::TestGCEResourceLimits::test_acquire FAILED
-tests/test_NerscAllocationInfo.py::TestNerscAllocationInfo::test_produces FAILED
-tests/test_NerscAllocationInfo.py::TestNerscAllocationInfo::test_acquire FAILED
-tests/test_NerscFigureOfMerit.py::TestNerscFigureOfMerit::test_produces PASSED
-tests/test_NerscFigureOfMerit.py::TestNerscFigureOfMerit::test_transform FAILED
-tests/test_NerscFigureOfMerit_publisher.py::TestNerscFigureOfMeritPublisher::test_consumes PASSED
-tests/test_NerscFigureOfMerit_publisher.py::TestNerscFigureOfMeritPublisher::test_graphite_context PASSED
-tests/test_factory_client.py::TestFactoryClientManifests::test_produces PASSED
-tests/test_factory_client.py::TestFactoryClientManifests::test_acquire FAILED
-tests/test_factory_client.py::TestFactoryClientManifests::test_acquire_live PASSED
-tests/test_factory_client.py::TestFactoryClientManifests::test_acquire_bad PASSED
-tests/test_factory_entries.py::TestFactoryEntries::test_produces PASSED
-tests/test_factory_entries.py::TestFactoryEntries::test_acquire FAILED
-tests/test_factory_entries.py::TestFactoryEntries::test_acquire_live PASSED
-tests/test_factory_entries.py::TestFactoryEntries::test_acquire_bad FAILED
-tests/test_factory_global.py::TestFactoryGlobalManifests::test_produces PASSED
-tests/test_factory_global.py::TestFactoryGlobalManifests::test_acquire FAILED
-tests/test_factory_global.py::TestFactoryGlobalManifests::test_acquire_live PASSED
-tests/test_factory_global.py::TestFactoryGlobalManifests::test_acquire_bad PASSED
-tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_order_resources FAILED
-tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_eligible_resources FAILED
-tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_eligible_resources_with_constraints FAILED
-tests/test_fomorderplugin.py::TestFOMOrderPlugin::test_eligible_resources_with_constraints_limit FAILED
-tests/test_grid_figure_of_merit.py::TestGridFigureOfMerit::test_eligible_resources_with_constraints PASSED
-tests/test_htcondor_query.py::TestCondorQ::test_condorq_live [root@fermicloud371 decisionengine_modules]# 
+decisionengine_modules/AWS/tests/test_AWSInstancePerformance.py ..                     [  2%]
+decisionengine_modules/AWS/tests/test_AWSJobLimits.py ..                               [  4%]
+decisionengine_modules/AWS/tests/test_AWSOccupancyWithSourceProxy.py ..                [  7%]
+decisionengine_modules/AWS/tests/test_AWSSpotPriceWithSourceProxy.py ..                [  9%]
+decisionengine_modules/AWS/tests/test_AWS_figure_of_merit_publisher.py ..              [ 11%]
+decisionengine_modules/AWS/tests/test_AWS_price_performance_publisher.py ..            [ 14%]
+decisionengine_modules/AWS/tests/test_FigureOfMerit.py ...                             [ 17%]
+decisionengine_modules/tests/test_AwsBurnRate.py ..                                    [ 20%]
+decisionengine_modules/tests/test_GCEBillingInfo.py ..                                 [ 22%]
+decisionengine_modules/tests/test_GCEFigureOfMerit_publisher.py ..                     [ 24%]
+decisionengine_modules/tests/test_GCEInstancePerformanceInfo.py ..                     [ 27%]
+decisionengine_modules/tests/test_GCEPricePerformance_publisher.py ..                  [ 29%]
+decisionengine_modules/tests/test_GCEResourceLimits.py ..                              [ 31%]
+decisionengine_modules/tests/test_GceBurnRate.py ..                                    [ 34%]
+decisionengine_modules/tests/test_GceFigureOfMerit.py ..                               [ 36%]
+decisionengine_modules/tests/test_GceOccupancy.py ..                                   [ 38%]
+decisionengine_modules/tests/test_NerscAllocationInfo.py ..                            [ 41%]
+decisionengine_modules/tests/test_NerscFigureOfMerit.py ..                             [ 43%]
+decisionengine_modules/tests/test_NerscFigureOfMerit_publisher.py ..                   [ 45%]
+decisionengine_modules/tests/test_NerscInstancePerformance.py ..                       [ 48%]
+decisionengine_modules/tests/test_NerscJobInfo.py ..                                   [ 50%]
+decisionengine_modules/tests/test_factory_client.py ....                               [ 55%]
+decisionengine_modules/tests/test_factory_entries.py ....                              [ 60%]
+decisionengine_modules/tests/test_factory_global.py ....                               [ 64%]
+decisionengine_modules/tests/test_fomorderplugin.py ....                               [ 69%]
+decisionengine_modules/tests/test_grid_figure_of_merit.py .                            [ 70%]
+decisionengine_modules/tests/test_htcondor_query.py ....                               [ 75%]
+decisionengine_modules/tests/test_job_clustering.py .....                              [ 81%]
+decisionengine_modules/tests/test_job_clustering_publisher.py ..                       [ 83%]
+decisionengine_modules/tests/test_job_q.py ...                                         [ 87%]
+decisionengine_modules/tests/test_slots.py ..                                          [ 89%]
+decisionengine_modules/tests/glideinwms/publishers/test_decisionenginemonitor.py ...   [ 92%]
+decisionengine_modules/tests/glideinwms/publishers/test_fe_group_classads.py ...       [ 96%]
+decisionengine_modules/tests/glideinwms/publishers/test_glideclientglobal.py ...       [100%]
+
+====================================== warnings summary ======================================
+/usr/local/lib/python3.6/site-packages/boto/plugin.py:40
+  /usr/local/lib/python3.6/site-packages/boto/plugin.py:40: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
+    import imp
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+=============================== 85 passed, 1 warning in 9.73s ================================ 
 ```
