@@ -59,44 +59,6 @@ In Addition to above installed packages
 yum install condor
 pip3 install htcondor boto boto3 google_auth google-api-python-client gcs-oauth2-boto-plugin
 ```
-
-
-cd ../../
-ln -s cxx/build/ErrorHandler/RE.so 
-ln -s cxx/build/ErrorHandler/libLogicEngine.so
-export LD_LIBRARY_PATH=`pwd`
-cd ../../
-#pytest -v --tb=native
-python3 -m pytest
-```
-
-Current status:
-
-```
-
-[root@fermicloud371 decisionengine]# python3 -m pytest
-================================================================================= test session starts ==================================================================================
-platform linux -- Python 3.6.8, pytest-5.3.5, py-1.8.1, pluggy-0.13.1
-rootdir: /root/junjk/decisionengine
-collected 26 items                                                                                                                                                                     
-
-framework/dataspace/tests/test_Reaper.py .......                                                                                                                                 [ 26%]
-framework/logicengine/tests/test_cascaded_rules.py ..                                                                                                                            [ 34%]
-framework/logicengine/tests/test_construction.py .....                                                                                                                           [ 53%]
-framework/logicengine/tests/test_facts.py .....                                                                                                                                  [ 73%]
-framework/logicengine/tests/test_pandas_fact.py ..                                                                                                                               [ 80%]
-framework/logicengine/tests/test_rule_with_negated_fact.py ..                                                                                                                    [ 88%]
-framework/logicengine/tests/test_simple_configuration.py ..                                                                                                                      [ 96%]
-framework/util/tests/test_tsort.py .                                                                                                                                             [100%]
-
-================================================================================= 26 passed in 24.19s ==================================================================================
-```
-
-
-Decisionengine_modules
-======================
-
-
 ```
 cd
 
