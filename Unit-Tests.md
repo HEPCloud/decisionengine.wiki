@@ -22,7 +22,7 @@ export PYTHONPATH=`pwd`
 
 mkdir decisionengine/framework/logicengine/cxx/build
 cd decisionengine/framework/logicengine/cxx/build
-cmake ..
+cmake3 ..-DPYVER=3.6
 make -j <number> # say number of CPUs on your box
 cd ../../
 ln -s cxx/build/ErrorHandler/RE.so 
