@@ -66,6 +66,8 @@ cat decision_engine.conf
             },
 
     'dataspace': {
+        'reaper_start_delay_seconds': 1818,
+        'retention_interval_in_days': 370,
         'datasource' : {
            'module' : 'decisionengine.framework.dataspace.datasources.postgresql',
 	   'name' : 'Postgresql',
@@ -86,5 +88,5 @@ Start decision engine
 =====================
 
 ```
-systemctl start decisionengine
+systemctl start decision-engine
 ```
