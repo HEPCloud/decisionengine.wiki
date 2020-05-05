@@ -50,7 +50,7 @@ createdb -U postgres decisionengine
 ```
 8. create database schema
 ```
-psql -U postgres decisionengine -f /usr/lib/python2.7/site-packages/decisionengine/framework/dataspace/datasources/postgresql.sql
+psql -U postgres decisionengine -f /usr/lib/python3.6/site-packages/decisionengine/framework/dataspace/datasources/postgresql.sql
 ```
 10. configure database connection. Check 
 ```
