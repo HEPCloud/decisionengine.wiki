@@ -130,7 +130,7 @@ Then push to the remote:
 git push origin master 
 ```
 
-Now, open a Pull Request in your fork on github to merge your code into the main repository (merge <username>/decisionengine_modules --> HEPCloud/decisionengine_modules).
+Now, open a Pull Request in your fork on github to merge your code into the main repository (merge your-fork --> HEPCloud/decisionengine_modules).
 
 After your PR is merged, you might find that your forked repository shows a different commit history than the upstream repo.  This can especially happen if you made any commits during a pull request: these all get squashed into one commit automatically when the PR is merged.  The next time you want to resync your master branch, you might have to either 
 
