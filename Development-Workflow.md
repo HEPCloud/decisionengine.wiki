@@ -31,7 +31,7 @@ Suggested development cycle
 Create a fork of the main github repo that you can work from.  Then, clone that fork to your workspace:
 
 ```
- git clone https://github.com/<myusername>/decisionengine_modules
+ git clone https://github.com/<myusername>/decisionengine
  git pull
  git checkout -b <my branch>
 
@@ -39,10 +39,10 @@ Create a fork of the main github repo that you can work from.  Then, clone that 
 
 Work on your branch.
 
-Remember to periodically sync the main github repo (HEPCloud/decisionengine_modules) with your copy of the repo.  This can be done using pull requests in your fork on github (merge HEPCloud/decisionengine_modules --> your fork) or locally from the command line:
+Remember to periodically sync the main github repo (HEPCloud/decisionengine) with your copy of the repo.  This can be done using pull requests in your fork on github (merge HEPCloud/decisionengine --> your fork) or locally from the command line:
 
 ```
-git remote add upstream https://github.com/HEPCloud/decisionengine_modules.git
+git remote add upstream https://github.com/HEPCloud/decisionengine.git
 git fetch upstream
 git checkout master
 git merge upstream/master
@@ -71,7 +71,7 @@ rbt post --guess-description --summary="summary" --testing-done="how I tested" -
 If you do not wish to have pre-set default in `~/.reviewboardrc` or `~/.gitconfig`, then include repository on the command line: 
 
 ```
-rbt post -d --server=https://fermicloud140.fnal.gov/reviews/ --guess-description --summary="ModuleName: patch description"  --repository-url=git://github.com/HEPCloud/decisionengine_modules.git
+rbt post -d --server=https://fermicloud140.fnal.gov/reviews/ --guess-description --summary="ModuleName: patch description"  --repository-url=git://github.com/HEPCloud/decisionengine.git
 ```
 
 The command will ask your username / password at reviewboard and will spit the URL of your
@@ -90,7 +90,7 @@ your review. Commit the change locally and run:
 or 
 
 ```
-rbt post -r NUMBER  --server=https://fermicloud140.fnal.gov/reviews/ --repository-url=git://github.com/HEPCloud/decisionengine_modules.git
+rbt post -r NUMBER  --server=https://fermicloud140.fnal.gov/reviews/ --repository-url=git://github.com/HEPCloud/decisionengine.git
 ```
 
 This will post another diff to https://fermicloud140.fnal.gov/reviews/r/NUMBER. Visit the page furnish it with details of your new commit and click publish. 
@@ -130,19 +130,19 @@ Then push to the remote:
 git push origin master 
 ```
 
-Now, open a Pull Request in your fork on github to merge your code into the main repository (merge your-fork --> HEPCloud/decisionengine_modules).
+Now, open a Pull Request in your fork on github to merge your code into the main repository (merge your-fork --> HEPCloud/decisionengine).
 
 After your PR is merged, you might find that your forked repository shows a different commit history than the upstream repo.  This can especially happen if you made any commits during a pull request: these all get squashed into one commit automatically when the PR is merged.  The next time you want to resync your master branch, you might have to either 
 
-  1. Use a pull request to merge HEPCloud/decisionengine_modules into your local repo, or
+  1. Use a pull request to merge HEPCloud/decisionengine into your local repo, or
   1. Force a resync of your forked copy of the repository with the main repo.  Assuming your git remotes are set like this:
 
   ```
   $ git remote -v
-  origin  https://github.com/<username>/decisionengine_modules.git (fetch)
-  origin  https://github.com/<username>/decisionengine_modules.git (push)
-  upstream        https://github.com/HEPCloud/decisionengine_modules.git (fetch)
-  upstream        https://github.com/HEPCloud/decisionengine_modules.git (push)
+  origin  https://github.com/<username>/decisionengine.git (fetch)
+  origin  https://github.com/<username>/decisionengine.git (push)
+  upstream        https://github.com/HEPCloud/decisionengine.git (fetch)
+  upstream        https://github.com/HEPCloud/decisionengine.git (push)
   ``` 
 
   you could do the following:
