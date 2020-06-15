@@ -78,7 +78,7 @@ The command will ask your username / password at reviewboard and will spit the U
 review request, e.g. https://fermicloud140.fnal.gov/reviews/r/NUMBER/
 . Cut&paste it into your browser. Finish review request by checking that diff looks good 
 (upper right corner tabs). Fill in necessary additions to Description and Testing. Add Group name "decisionengine"
- under "Reviewers" and click "Publish"
+ under "Reviewers". If the changes are to fix an "Issue" in GitHub, add the issue number in the "Bug" link on the right side of the page. When you are finished click "Publish".
 
 An e-mail be sent to members of "decisionengine" group, and someone will review the request. IF you need to modify
 your review. Commit the change locally and run:
