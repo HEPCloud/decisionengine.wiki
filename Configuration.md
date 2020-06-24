@@ -1,4 +1,41 @@
+# Configuration principles
+
+A program's configuration system must be able to present external information to the application to control its run-time behavior.  Such information often comes in the form of command-line options, configuration files, environment variables, STDIN, etc.
+
+This page discusses how this information should be formed and provided to the application.
+
+### Preparation vs. presentation
+
+A well-designed configuration system separates the _preparation_ of configuration information from the _presentation_ of that information to the program.  Such a design expresses a clear separation of computing responsibilities, and it allows for efficient introspection and debugging of configuration artifacts.
+
+### Data declaration vs. data calculation
+
+A program's configuration is often better expressed as a data _declaration_ data than a data _calculation_.  This is because a data declaration is typically:
+- easier to understand,
+- easier to reproduce behavior,
+- easier to store, and 
+- easier to debug.
+
+In the table below, the value of `par1` is declared in the first column whereas it is calculated in the second column by a function.
+
+Data declaration | Data calculation
+-----------------|-----------------
+`par1 = val1`    | `par1 = calc_val1()`
+
+Although `calc_val1()` may conveniently prepare the value to be assigned to `par1`, the function call inserts a level of indirection between the actual value and the parameter assignment.  Such indirection introduces:
+- the potential for programming errors,
+- possible dependencies on utilities (as required by `calc_val1()`) that may change over time, and
+- harder to understand configurations.
+
+The decisionengine project thus favors data-declaration techniques over data-calculation ones.  
+
 # Jsonnet language
+
+Powerful programming languages have facilities developers rely upon to ensure minimal points of maintenance.  In a configuration context, however, those facilities are the very things that we argue should _not_ be used (for reasons described above).
+
+# Jsonnet usage guidelines
+
+The Jsonnet language is powerful language that incorporates many features
 
 ***
 
