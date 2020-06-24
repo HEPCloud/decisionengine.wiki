@@ -71,7 +71,7 @@ rbt post --guess-description --summary="summary" --testing-done="how I tested" -
 If you do not wish to have pre-set default in `~/.reviewboardrc` or `~/.gitconfig`, then include repository on the command line: 
 
 ```
-rbt post -d --server=https://fermicloud140.fnal.gov/reviews/ --guess-description --summary="ModuleName: patch description"  --repository-url=git://github.com/HEPCloud/decisionengine.git
+rbt post -d --server=https://fermicloud140.fnal.gov/reviews/ --guess-description --summary="ModuleName: patch description"  --repository-url=git://github.com/HEPCloud/decisionengine.git --parent=upstream/master
 ```
 
 The command will ask your username / password at reviewboard and will spit the URL of your
@@ -90,7 +90,7 @@ your review. Commit the change locally and run:
 or 
 
 ```
-rbt post -r NUMBER  --server=https://fermicloud140.fnal.gov/reviews/ --repository-url=git://github.com/HEPCloud/decisionengine.git
+rbt post -r NUMBER  --server=https://fermicloud140.fnal.gov/reviews/ --repository-url=git://github.com/HEPCloud/decisionengine.git --parent=upstream/master
 ```
 
 This will post another diff to https://fermicloud140.fnal.gov/reviews/r/NUMBER. Visit the page furnish it with details of your new commit and click publish. 
