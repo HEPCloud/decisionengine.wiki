@@ -31,11 +31,15 @@ The decisionengine project thus favors data-declaration techniques over data-cal
 
 # Jsonnet language
 
-Powerful programming languages have facilities developers rely upon to ensure minimal points of maintenance.  In a configuration context, however, those facilities are the very things that we argue should _not_ be used (for reasons described above).
+Powerful programming languages have facilities developers rely upon to ensure minimal points of maintenance.  In a configuration context, however, those facilities are the very things we argue should _not_ be used (for reasons described above).
+
+It is still possible to configure a program with data declaration while still ensuring single points of maintenance.  The [Jsonnet](https://jsonnet.org) language, chosen as decisionengine's configuration language, provides such an approach as long as the following guidelines are heeded.
 
 # Jsonnet usage guidelines
 
-The Jsonnet language is powerful language that incorporates many features
+- Local variables are encouraged
+- Importing `.libsonnet` files as local variables is encouraged
+- ...
 
 ***
 
