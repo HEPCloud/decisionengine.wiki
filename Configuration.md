@@ -37,9 +37,93 @@ It is still possible to configure a program with data declaration while still en
 
 # Jsonnet usage guidelines
 
-- Local variables are encouraged
-- Importing `.libsonnet` files as local variables is encouraged
-- ...
+This section describes some best practices in forming decisionengine configurations.
+
+### Use local variables that can be used elsewhere
+<table><tr><td>
+
+```jsonnet
+local my_var = 42;
+{
+  par1: my_var
+  par2: my_var 
+}
+```    
+</td><td>
+
+**Equivalent configuration**
+```jsonnet
+{
+  par1: 42
+  par2: 42
+}
+```
+</td></tr></table>
+
+### Import `.libsonnet` files as local variables
+
+```jsonnet
+local vars = import 'other.libsonnet';
+{
+  par: vars.nested_var
+}
+```
+
+### Use object composition to provide defaults
+
+Jsonnet allows the ability to provide default values that can be overridden.  For example:
+<table><tr><td>
+
+```jsonnet
+local defaults = {
+  font: "Arial",
+  color: "black"
+};
+{
+  font_style: defaults {
+    color: "red",
+    style: "italics"
+  }
+}
+```
+</td><td>
+
+**Equivalent configuration**
+```jsonnet
+{
+  font_style: {
+    font: "Arial",
+    color: "red",
+    style: "italics"
+  }
+}
+```
+</td></tr></table>
+
+Please consult the Jsonnet documentation to learn more about object composition, especially in for cases where the `+` and `+:` syntax is necessary.
+
+### Use simple arithmetic at the top-level
+
+<table><tr><td>
+
+```jsonnet
+file_size: 200 * 1024 * 1024 # 200 MiB
+```
+</td><td>
+
+**Equivalent configuration**
+```jsonnet
+{
+  file_size: 209715200 # 200 MiB
+}
+```
+</td></tr></table>
+
+## Things to avoid
+
+- functions
+- inheritance
+- 
 
 ***
 
