@@ -37,7 +37,7 @@ It is still possible to configure a program with data declaration while still en
 
 # Jsonnet usage guidelines
 
-This section describes some best practices in forming decisionengine configurations.
+This section describes some best practices in forming decisionengine configurations.  It is expected that these guidelines will change over time based on experience using Jsonnet.
 
 ### Use local variables that can be used elsewhere
 <table><tr><td>
@@ -51,7 +51,7 @@ local my_var = 42;
 ```    
 </td><td>
 
-**Equivalent configuration**
+Equivalent configuration
 ```jsonnet
 {
   par1: 42
@@ -88,7 +88,7 @@ local defaults = {
 ```
 </td><td>
 
-**Equivalent configuration**
+Equivalent configuration
 ```jsonnet
 {
   font_style: {
@@ -111,7 +111,7 @@ file_size: 200 * 1024 * 1024 # 200 MiB
 ```
 </td><td>
 
-**Equivalent configuration**
+Equivalent configuration
 ```jsonnet
 {
   file_size: 209715200 # 200 MiB
@@ -119,11 +119,15 @@ file_size: 200 * 1024 * 1024 # 200 MiB
 ```
 </td></tr></table>
 
-## Things to avoid
+### Things to avoid
+
+As discussed above, programming facilities that introduce significant computation should be avoided in a configuration environment.  Use of the following Jsonnet facilities is thus discouraged:
 
 - functions
-- inheritance
-- 
+- array slices
+- conditional expressions
+- computed field names
+- array and object comprehensions
 
 ***
 
