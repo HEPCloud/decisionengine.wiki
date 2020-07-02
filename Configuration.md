@@ -5,6 +5,7 @@ A program's configuration system must be able to present external information to
 This page discusses how this information should be formed and provided to the application.
 
 [Preparation vs. presentation](#Preparation vs. presentation)
+<a name="Preparation vs. presentation"/>
 
 ### Preparation vs. presentation
 
