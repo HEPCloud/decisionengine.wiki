@@ -4,6 +4,8 @@ A program's configuration system must be able to present external information to
 
 This page discusses how this information should be formed and provided to the application.
 
+[Preparation vs. presentation](### Preparation vs. presentation)
+
 ### Preparation vs. presentation
 
 A well-designed configuration system separates the _preparation_ of configuration information from the _presentation_ of that information to the program.  Such a design expresses a clear separation of computing responsibilities, and it allows for efficient introspection and debugging of configuration artifacts.
