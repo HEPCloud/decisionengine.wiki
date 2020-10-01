@@ -57,6 +57,7 @@ In Addition to above installed packages
 
 ```
 yum install condor
+yum install -y python36-m2crypto python-rrdtool osg-wn-client vo-client voms-clients-cpp python36-ldap3 python36-jwt PyYAML && yum clean all
 pip3 install htcondor boto boto3 google_auth google-api-python-client gcs-oauth2-boto-plugin urllib3 jsonnet m2crypto pytest-timeout
 ```
 
