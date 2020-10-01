@@ -57,7 +57,7 @@ In Addition to above installed packages
 
 ```
 yum install condor
-pip3 install htcondor boto boto3 google_auth google-api-python-client gcs-oauth2-boto-plugin
+pip3 install htcondor boto boto3 google_auth google-api-python-client gcs-oauth2-boto-plugin urllib3 jsonnet m2crypto pytest-timeout
 ```
 
 ### Test
