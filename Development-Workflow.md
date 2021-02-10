@@ -46,6 +46,7 @@ git remote add upstream https://github.com/HEPCloud/decisionengine.git
 git fetch upstream
 git checkout master
 git merge upstream/master
+git remote set-url --push upstream no_push
 ```
 
 After any resyncing, rebase your branch on top of master.
