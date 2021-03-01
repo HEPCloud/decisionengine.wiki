@@ -8,7 +8,7 @@ The majority of systems deployed at FNAL use python-3.6 as their default python 
 
 The python package metadata can be defined in a few ways.  We will focus on the `setup.py` options here for maximum accessibility and compatibility.
 
-In python-3.9 and later, `importlib.metadata` can be used as a clean abstraction layer for direct access to the package attributes.  A backport is availible for earlier versions of python.
+In python-3.9 and later, `importlib.metadata` can be used as a clean abstraction layer for direct access to the package attributes.  A backport is available for earlier versions of python.
 
 ### about.py
 
