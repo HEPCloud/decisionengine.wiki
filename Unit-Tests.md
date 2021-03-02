@@ -1,5 +1,3 @@
-First command `cd` is just to make sure that you end up in a directory that will contain two subdirectory `decisionengine` and `decisionengine_modules`. Of course this can be done in any directory, not necessarily home directory. 
-
 Decisionengine framework
 ========================
 
