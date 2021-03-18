@@ -23,6 +23,20 @@ The release branch is master for a new feature release, a release series branch 
 1. Before a release, the code should pass all the CI tests (code in the main repository should always do)
 1. Tag the software in the current branch with the release version for a release candidate, e.g. 1.5.1.rc1
 1. Build the distribution (RPMs) and the documentation (GitHub pages)
+    * RPMs a built nightly in the FNAL Jenkins server: https://buildmaster.fnal.gov/buildmaster/view/CI/job/decisionengine_pipeline/ 
+    * Build the RPMs manually:
+        ```shell 
+        git clone https://github.com/HEPCloud/decisionengine.git
+        ./decisionengine/.github/actions/unittest-in-sl7-docker/entrypoint.sh
+        ```
+        and
+        ```shell 
+        git clone https://github.com/HEPCloud/decisionengine_modules.git
+        ./decisionengine_modules/.github/actions/unittest-in-sl7-docker/entrypoint.sh
+        ```
+        To build a bugfix release you can checkout the branch or clone directly only the release series branch with 
+        something like `git clone --depth 1 --branch 1.5.0 ...` 
+
 1. Test the release/candidate
     * Communicate that the release/candidate is ready for testing
     * The package should be installed in a clean host and should start correctly
@@ -32,6 +46,7 @@ The release branch is master for a new feature release, a release series branch 
 1. Apply changes and iterate (from the beginning) if needed
 
 1. Once the release notes are approved and the release passes the basic test cut the release: tag the software with the release version, e.g. 1.5.1, and cut the release as above
+1. Publish the RPMs in the yum repo on `ssirepogpvm01`
 1. Advertise the new release
     * Send an email to the stakeholders' list to announce the release  
 
