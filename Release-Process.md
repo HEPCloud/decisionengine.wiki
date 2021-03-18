@@ -27,7 +27,7 @@ The release branch is master for a new feature release, a release series branch 
     * Build the RPMs manually:
         ```shell 
         git clone https://github.com/HEPCloud/decisionengine.git
-        ./decisionengine/.github/actions/unittest-in-sl7-docker/entrypoint.sh
+        ./decisionengine/setup.py bdist_rpm
         ```
         and
         ```shell 
@@ -36,6 +36,9 @@ The release branch is master for a new feature release, a release series branch 
         ```
         To build a bugfix release you can checkout the branch or clone directly only the release series branch with 
         something like `git clone --depth 1 --branch 1.5.0 ...` 
+        Pre 1.6.0 releases of decisionengine are built with the github action as well: 
+        `./decisionengine/.github/actions/unittest-in-sl7-docker/entrypoint.sh`
+
 
 1. Test the release/candidate
     * Communicate that the release/candidate is ready for testing
