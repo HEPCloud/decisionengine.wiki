@@ -1,19 +1,21 @@
-Documenting here the release process
-
 ## Directives
 
-* decisionengine and decisionengine_modules will have concurrent quarterly release series. Release series:
-  * Have a change in major and/or minor version number 
-  *  Include new features
-  *  Have a dedicated branch in the repository
-* Only bug fixes are ported to the release branch
+* decisionengine and decisionengine_modules can have feature releases or bugfixes release
+* decisionengine and decisionengine_modules will have concurrent quarterly feature releases. Feature releases:  
+  * Have a change in major and/or minor version number
+  * Include new features
+  * Start a release series (releases sharing the same major.minor version number) 
+  * Start a branch in the repository for the release series
+* Only bug fixes are ported to the release series branches
 * Bugfix releases will result in increased patch version number
 * Bugfix releases of decisionengine and decisionengine_modules are independent
-* Each time two release series are supported N and N-1
-* Release version tags are 3 numbers separated by dots (major.minor.patch)
-* Release series branches are the first 2 numbers of the included release versions, dot separated (major.minor)
+* At each time two release series are supported N and N-1
+* Release version tags are 3 numbers separated by dots (major.minor.patch). Feature releases end always with ".0"
+* Release series branch names are the first 2 numbers of the included release versions, dot separated (major.minor)
 
 ## Making a new release
+
+The release branch is master for a new feature release, a release series branch for bugfix releases
 
 1. Add or edit the release notes in `doc/source/release_notes/`. There is one file per release series. 
     Release notes should include: name, date, a summary with what is new and important notes for operators or users, 
@@ -36,6 +38,6 @@ Documenting here the release process
 1. After a release has been cut, the release candidates tags can be removed
 
 
-## Additional steps for a new release series
+## Additional steps for a new feature release (start of a new release series)
 
 After cutting and testing the release candidates as described above in the master branch, during step 8, tag the new release series in master, e.g. 1.5.0, and branch the release series branch off that, e.g. 1.5. The release build can happen in either master or the release branch, which should be identical at this point.
