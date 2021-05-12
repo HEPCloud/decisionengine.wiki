@@ -1,6 +1,6 @@
 ## Decision cycle
 
-1. The topological sort, performed to ensure appropriate data-product dependencies between channel components, can be used to assemble the correct (flattened) execution order of all transforms in a channel.  This will enable us to remove multi-threaded transform execution.
+1. The topological sort, performed to ensure appropriate data-product dependencies between channel components, can be used to assemble the correct (flattened) execution order of all transforms in a channel.  This will enable us to remove multi-threaded transform execution. (Implemented at [knoepfel:various-cleanups](https://github.com/knoepfel/decisionengine/tree/various-cleanups).)
 
 ## Logic engine configuration
 
