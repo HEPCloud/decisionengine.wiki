@@ -1,3 +1,7 @@
+## Decision cycle
+
+1. The topological sort, performed to ensure appropriate data-product dependencies between channel components, can be used to assemble the correct (flattened) execution order of all transforms in a channel.  This will enable us to remove multi-threaded transform execution.
+
 ## Logic engine configuration
 
 1. Remove support for multiple logic engines; only one is needed.
