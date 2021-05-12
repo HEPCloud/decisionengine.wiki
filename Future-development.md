@@ -59,15 +59,16 @@
 </td><td>
 
 ```jsonnet
+local val_big_enough = "val > 14";
 {
   sources: {...},
   transforms: {...},
   publishers: {
     p1: {
-      run_when: "val > 14"
+      run_if: val_big_enough
     },
     p2: {
-      run_when: "not (val > 14)"
+      run_unless: val_big_enough
     }
   }
 }
