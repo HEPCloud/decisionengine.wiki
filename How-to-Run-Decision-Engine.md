@@ -50,7 +50,7 @@ createdb -U postgres decisionengine
 ```
 8. create database schema
 ```
-psql -U postgres decisionengine -f <full path to>/decisionengine/framework/dataspace/datasources/postgresql.sql
+psql -U postgres decisionengine -f <full path to>/decisionengine/src/decisionengine/framework/dataspace/datasources/postgresql.sql
 ```
 9. configure database connection. Check 
 ```
