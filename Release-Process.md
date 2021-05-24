@@ -32,7 +32,8 @@ The release branch is master for a new feature release, a release series branch 
         and
         ```shell 
         git clone https://github.com/HEPCloud/decisionengine_modules.git
-        ./decisionengine_modules/.github/actions/unittest-in-sl7-docker/entrypoint.sh
+        # For unit tests ./decisionengine_modules/.github/actions/unittest-in-sl7-docker/entrypoint.sh
+        ./decisionengine_modules/.github/actions/rpmbuild-in-sl7-docker/entrypoint.sh
         ```
         To build a bugfix release you can checkout the branch or clone directly only the release series branch with 
         something like `git clone --depth 1 --branch 1.5.0 ...` 
