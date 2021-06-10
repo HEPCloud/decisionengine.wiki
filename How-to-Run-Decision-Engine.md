@@ -142,4 +142,12 @@ Start decision engine
 
 ```
 systemctl start decision-engine
+
 ```
+
+from version 1.6 and greater it is 
+```
+systemctl start decisionengine
+
+```
+
