@@ -55,33 +55,40 @@ psql -U postgres decisionengine -f <full path to>/decisionengine/src/decisioneng
 ```
 9. configure database connection. Check 
 ```
-/etc/decisionengine/decision_engine.conf
+/etc/decisionengine/decision_engine.jsonnet
 ```
-for above steps it would look like this:
+for above steps it would look like this (default decision_engine.jsonnet placed by the decisionengine RPM):
 ```
-cat decision_engine.conf
+cat decision_engine.jsonnet
 {
-    'logger' : {'log_file': '/var/log/decisionengine/decision_engine_log',
-                'max_file_size': 200*1000000,
-                'max_backup_count': 6,
-            },
+    "logger": {
+	"log_file": "/var/log/decisionengine/decision_engine_log",
+	"max_file_size": 200000000,
+	"max_backup_count": 6,
+	"log_level": "DEBUG",
+        "global_channel_log_level": "DEBUG"
+	},
 
-    'dataspace': {
-        'reaper_start_delay_seconds': 1818,
-        'retention_interval_in_days': 370,
-        'datasource' : {
-           'module' : 'decisionengine.framework.dataspace.datasources.postgresql',
-	   'name' : 'Postgresql',
-	   'config' : {
-	      'user' : 'postgres',
-	      'blocking' : True,
-	      'host' : 'localhost',
-	      'database' : 'decisionengine',
-	      'maxconnections' : 100,
-	      'maxcached' : 10,
-            },
-	   },
-    },
+    "channels": "/etc/decisionengine/config.d",
+
+
+    "dataspace": {
+	"reaper_start_delay_seconds": 1818,
+	"retention_interval_in_days": 365,
+	"datasource": {
+	    "module": "decisionengine.framework.dataspace.datasources.postgresql",
+	    "name": "Postgresql",
+	    "config": {
+		"user": "postgres",
+		"blocking": true,
+		"host": "localhost",
+		"port": 5432,
+		"database": "decisionengine",
+		"maxconnections": 100,
+		"maxcached": 10
+		}
+	    }
+	}
 }
 ```
 
@@ -123,7 +130,7 @@ yum install decisionengine-standard-library
 python3 -m pip install jsonnet tabulate toposort
 python3 -m pip install wheel DBUtils sqlalchemy
 python3 -m pip install pandas==1.1.5 numpy==1.19.5
-python3 -m pip install "psycopg2-binary >= 2.8.6; platform_python_implementation == 'CPython'
+python3 -m pip install "psycopg2-binary >= 2.8.6; platform_python_implementation == 'CPython'"
 python3 -m pip install "psycopg2cffi >= 2.9.0; platform_python_implementation == 'PyPy'"
 # from decisionengine_modules
 python3 -m pip install packaging
@@ -141,13 +148,75 @@ Start decision engine
 =====================
 
 ```
-systemctl start decision-engine
-
-```
-
-from version 1.6 and greater it is 
-```
 systemctl start decisionengine
 
 ```
 
+For versions lower than 1.6 it is
+```
+systemctl start decision-engine
+
+```
+
+Add channels to decision engine
+===============================
+
+Decision engine decision cycles happen in channels.
+You can add channels by adding configuration files in `/etc/decisionengine/config.d/` and restarting the decision engine.
+
+Here a simple test channel configuration. 
+This test channel is using some NOP classes currently defined in the unit tests and not distributed. 
+First, you need to copy these classes from the Git repo:
+```
+cd YOUR_decisionengine_REPO
+cp -r src/decisionengine/framework/tests /lib/python3.6/site-packages/decisionengine/framework/
+```
+Then, add the channel by placing this in `/etc/decisionengine/config.d/test_channel.jsonnet`:
+```
+{
+  sources: {
+    source1: {
+      module: "decisionengine.framework.tests.SourceNOP",
+      parameters: {},
+      schedule: 1,
+    }
+  },
+  transforms: {
+    transform1: {
+      module: "decisionengine.framework.tests.TransformNOP",
+      parameters: {},
+      schedule: 1
+    }
+  },
+  logicengines: {
+    le1: {
+      module: "decisionengine.framework.logicengine.LogicEngine",
+      parameters: {
+        facts: {
+          pass_all: "True"
+        },
+        rules: {
+          r1: {
+            expression: 'pass_all',
+            actions: ['publisher1']
+          }
+        }
+      }
+    }
+  },
+  publishers: {
+    publisher1: {
+      module: "decisionengine.framework.tests.PublisherNOP",
+      parameters: {}
+    }
+  }
+}
+```
+Restart decision engine to start the new channel
+```
+systemctl restart decisionengine
+
+# The service name is decision-engine for versions older than 1.6
+```
+
+`de-client --status` should sho the active test channel
