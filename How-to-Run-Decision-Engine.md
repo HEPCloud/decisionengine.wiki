@@ -122,6 +122,7 @@ yum install decisionengine-standard-library
 # from decisionengine
 python3 -m pip install jsonnet tabulate toposort
 python3 -m pip install wheel DBUtils sqlalchemy
+python3 -m pip install pandas==1.1.5 numpy==1.19.5
 python3 -m pip install "psycopg2-binary >= 2.8.6; platform_python_implementation == 'CPython'
 python3 -m pip install "psycopg2cffi >= 2.9.0; platform_python_implementation == 'PyPy'"
 # from decisionengine_modules
