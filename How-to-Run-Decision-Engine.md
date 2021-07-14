@@ -118,9 +118,14 @@ python3 -m pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[t
 # Epel is already there: yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 yum install -y yum-priorities
 yum install -y https://repo.opensciencegrid.org/osg/3.5/osg-3.5-el7-release-latest.rpm
+# HTCondor 8.9.x or 9.x, required by GlideinWMS, are in osg-upcoming. It should be enabled to find the dependency
 # GlideinWMS 3.9.x is in osg-contrib. It should be enabled to find the dependency
-vi /etc/yum.repos.d/osg-contrib.repo
 # set: enabled=1
+vi /etc/yum.repos.d/osg-upcoming.repo
+vi /etc/yum.repos.d/osg-contrib.repo
+# Change epel priority to make sure that comes after the OSG repo, which is 98. Make sure that epel has:
+priority=99
+vi /etc/yum.repos.d/epel.repo
 ```
 2. Setup the decision engine yum repositories
 ```
