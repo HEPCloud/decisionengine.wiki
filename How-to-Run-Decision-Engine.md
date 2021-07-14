@@ -113,6 +113,14 @@ yum -y install python3 python3-pip python3-setuptools python3-wheel \
     python3-devel swig openssl-devel git rpm-build
 python3 -m pip install --upgrade --prefix=/usr pip
 python3 -m pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml]
+# To install the modules you will also need GlideinWMS which is in the OSG repo
+# Assuming the use of OSG 3.5 that supports both GSI and tokens:
+# Epel is already there: yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+yum install -y yum-priorities
+yum install -y https://repo.opensciencegrid.org/osg/3.5/osg-3.5-el7-release-latest.rpm
+# GlideinWMS 3.9.x is in osg-contrib. It should be enabled to find the dependency
+vi /etc/yum.repos.d/osg-contrib.repo
+# set: enabled=1
 ```
 2. Setup the decision engine yum repositories
 ```
