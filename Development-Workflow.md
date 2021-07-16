@@ -18,6 +18,12 @@ $ git remote set-url --push upstream no_push
   # Pushes to main repo now disabled
 ```
 
+Setup `pre-commit` for automated checks of your code by running this command from the repository root.
+
+```console
+$ pre-commit install
+```
+
 ### Develop on your branch
 
 Remember to periodically sync the main github repo (HEPCloud/decisionengine) with your copy of the repo.  This can be done using pull requests in your fork on github (merge HEPCloud/decisionengine into your fork) or locally from the command line:
