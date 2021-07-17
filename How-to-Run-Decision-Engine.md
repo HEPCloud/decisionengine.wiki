@@ -1,5 +1,8 @@
 Decision engine uses postgresql database back-end.
 
+You need to install first postgresql and then the Decision engine framework (decisionengine) and install and add the standard channels (decisionengine_modules). 
+
+
 Install postgresql
 ==================
 
@@ -49,48 +52,8 @@ systemctl start postgresql-11
 ```
 createdb -U postgres decisionengine
 ```
-8. create database schema
-```
-psql -U postgres decisionengine -f <full path to>/decisionengine/src/decisionengine/framework/dataspace/datasources/postgresql.sql
-```
-9. configure database connection. Check 
-```
-/etc/decisionengine/decision_engine.jsonnet
-```
-for above steps it would look like this (default decision_engine.jsonnet placed by the decisionengine RPM):
-```
-cat decision_engine.jsonnet
-{
-    "logger": {
-	"log_file": "/var/log/decisionengine/decision_engine_log",
-	"max_file_size": 200000000,
-	"max_backup_count": 6,
-	"log_level": "DEBUG",
-        "global_channel_log_level": "DEBUG"
-	},
 
-    "channels": "/etc/decisionengine/config.d",
-
-
-    "dataspace": {
-	"reaper_start_delay_seconds": 1818,
-	"retention_interval_in_days": 365,
-	"datasource": {
-	    "module": "decisionengine.framework.dataspace.datasources.postgresql",
-	    "name": "Postgresql",
-	    "config": {
-		"user": "postgres",
-		"blocking": true,
-		"host": "localhost",
-		"port": 5432,
-		"database": "decisionengine",
-		"maxconnections": 100,
-		"maxcached": 10
-		}
-	    }
-	}
-}
-```
+The schema and the connection will be created and configured during the Decision engine framework installation.
 
 To use the database you have to add it to the environment:
 ```
@@ -98,35 +61,37 @@ export PG_VERSION=11
 export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
 ```
 
-Install decision engine
-=======================
+
+Install decision engine and the standard modules
+================================================
 
 These instructions are to be executed by root for a system installation.
 
-1. Make sure that required yum repos and some required packages (python3, gcc, ...) are there and up to date:
+1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date. 
 ```
 yum install -y http://ftp.scientificlinux.org/linux/scientific/7x/repos/x86_64/yum-conf-softwarecollections-2.0-1.el7.noarch.rpm
 yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-# gcc, swig and make needed for dependencies (jsonnet)
+# gcc, swig and make are needed for dependencies (jsonnet)
 yum -y install python3 python3-pip python3-setuptools python3-wheel \
     gcc gcc-c++ make \
     python3-devel swig openssl-devel git rpm-build
 python3 -m pip install --upgrade --prefix=/usr pip
 python3 -m pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml]
-# To install the modules you will also need GlideinWMS which is in the OSG repo
-# Assuming the use of OSG 3.5 that supports both GSI and tokens:
-# Epel is already there: yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+
+# To install the modules you will also need GlideinWMS Frontend, which is in the OSG repository.
+# Assuming the use of OSG 3.5 that supports both GSI and tokens, here is a brief summary of the setup:
 yum install -y yum-priorities
 yum install -y https://repo.opensciencegrid.org/osg/3.5/osg-3.5-el7-release-latest.rpm
-# HTCondor 8.9.x or 9.x, required by GlideinWMS, are in osg-upcoming. It should be enabled to find the dependency
-# GlideinWMS 3.9.x is in osg-contrib. It should be enabled to find the dependency
-# set: enabled=1
+# HTCondor 8.9.x or 9.x, required by GlideinWMS, is in the osg-upcoming repository. It should be enabled to find the dependency
+# GlideinWMS 3.9.x is in osg-contrib. The repository should be enabled to find the dependency
+# In both the following files set: enabled=1
 vi /etc/yum.repos.d/osg-upcoming.repo
 vi /etc/yum.repos.d/osg-contrib.repo
-# Change epel priority to make sure that comes after the OSG repo, which is 98. Make sure that epel has:
+# Change the Epel repository priority to make sure that comes after the OSG repositories, which are 98. Make sure that epel has:
 priority=99
 vi /etc/yum.repos.d/epel.repo
-```
+``` 
+The complete version of the GlideinWMS installation instructions is available [here](https://opensciencegrid.org/docs/other/install-gwms-frontend/)
 2. Setup the decision engine yum repositories
 ```
 wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
@@ -135,21 +100,27 @@ wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-h
 3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
 ```
 yum install decisionengine
+yum install decisionengine_modules
+# The modules RPM was renamed. For versions <1.7 use instead
 yum install decisionengine-standard-library
 ```
 4. Install the required Python packages (these are taken from setup.py)
 ```
 # from decisionengine
-python3 -m pip install jsonnet tabulate toposort
+python3 -m pip install jsonnet tabulate toposort structlog
 python3 -m pip install wheel DBUtils sqlalchemy
 python3 -m pip install pandas==1.1.5 numpy==1.19.5
 python3 -m pip install "psycopg2-binary >= 2.8.6; platform_python_implementation == 'CPython'"
 python3 -m pip install "psycopg2cffi >= 2.9.0; platform_python_implementation == 'PyPy'"
 # from decisionengine_modules
-python3 -m pip install packaging
-python3 -m pip install boto boto3 google_auth google-api-python-client
+python3 -m pip install boto3 google_auth google-api-python-client
 python3 -m pip install gcs-oauth2-boto-plugin
-python3 -m pip install htcondor
+# Condor should be already there from the RPM, if not add: python3 -m pip install htcondor
+# bill-calculator-hep is only for versions >= 1.7
+python3 -m pip install bill-calculator-hep
+
+# The following are additional requirements for v1.6 and earlier
+python3 -m pip install boto packaging
 # This is not in pypi
 python3 -m pip install https://test-files.pythonhosted.org/packages/f4/a5/17a14b4ef85bc412a0ddb771771de3f562430328b0d83da6091a4131bb26/bill_calculator_hep_mapsacosta-0.0.10-py3-none-any.whl
 ```
@@ -177,11 +148,18 @@ Add channels to decision engine
 Decision engine decision cycles happen in channels.
 You can add channels by adding configuration files in `/etc/decisionengine/config.d/` and restarting the decision engine.
 
-Here a simple test channel configuration. 
+Here is a simple test channel configuration. 
 This test channel is using some NOP classes currently defined in the unit tests and not distributed. 
-First, you need to copy these classes from the Git repo:
+First, you need to copy these classes from the Git repository. You :
 ```
 cd YOUR_decisionengine_REPO
+# OR download the files from GitHub
+mkdir /tmp/derepo
+cd /tmp/derepo
+wget https://github.com/HEPCloud/decisionengine/archive/refs/heads/master.zip
+unzip master.zip
+cd decisionengine-master
+# Now copy the files
 cp -r src/decisionengine/framework/tests /lib/python3.6/site-packages/decisionengine/framework/
 ```
 Then, add the channel by placing this in `/etc/decisionengine/config.d/test_channel.jsonnet`:
