@@ -131,6 +131,12 @@ python3 -m pip install https://test-files.pythonhosted.org/packages/f4/a5/17a14b
 Start decision engine
 =====================
 
+Initialize the database:
+```
+psql -U postgres decisionengine -f /usr/share/doc/decisionengine/datasources/postgresql.sql
+```
+
+Start the service
 ```
 systemctl start decisionengine
 
@@ -203,6 +209,7 @@ Then, add the channel by placing this in `/etc/decisionengine/config.d/test_chan
   }
 }
 ```
+
 Restart decision engine to start the new channel
 ```
 systemctl restart decisionengine
