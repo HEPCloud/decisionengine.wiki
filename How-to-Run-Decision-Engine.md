@@ -182,6 +182,8 @@ The SQLAlchemy Data Source is setup with a config like:
 
 Any extra keywords you can pass to the `sqlalchemy.engine.Engine` constructor may be set under `config`.
 
+SQLAlchemy will create any tablespace objects it requires automatically.
+
 
 Start decision engine
 =====================
