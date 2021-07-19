@@ -128,13 +128,64 @@ python3 -m pip install https://test-files.pythonhosted.org/packages/f4/a5/17a14b
 `decisionengine --help` should print the help message
 
 
-Start decision engine
+
+Setup your configuration
 =====================
 
-Initialize the database:
+The default configuration file lives in `/etc/decisionengine/decision_engine.jsonnet`.
+
+A number of defaults are set for you.
+
+Each datasource has its own unique schema and cannot be used with a different datasource.
+
+## Selecting your datasource
+
+### The original Decision Engine Data Source
+The original Decision Engine Data Source is setup with a config like:
+
+```json
+	"datasource": {
+	  "module": "decisionengine.framework.dataspace.datasources.postgresql",
+	  "name": "Postgresql",
+	  "config": {
+		"user": "postgres",
+		"blocking": true,
+		"host": "localhost",
+		"port": 5432,
+		"database": "decisionengine",
+		"maxconnections": 100,
+		"maxcached": 10
+		}
+	  }
+```
+
+If you use this datasource you must also load the database schema by hand.
+
+Loading the database schema:
 ```
 psql -U postgres decisionengine -f /usr/share/doc/decisionengine/datasources/postgresql.sql
 ```
+
+### The SQLAlchemy Data Source
+
+The SQLAlchemy Data Source is setup with a config like:
+
+```json
+	"datasource": {
+	  "module": "decisionengine.framework.dataspace.datasources.sqlalchemy_ds",
+	  "name": "SQLAlchemyDS",
+	  "config": {
+		"url": "postgresql://{db_user}:{db_password}@{db_host}:{db_port}/{db_dbname}",
+		}
+	  }
+```
+
+Any extra keywords you can pass to the `sqlalchemy.engine.Engine` constructor may be set under `config`.
+
+
+Start decision engine
+=====================
+
 
 Start the service
 ```
