@@ -61,6 +61,9 @@ export PG_VERSION=12
 export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
 ```
 
+8. Start message broker (redis)
+
+https://github.com/HEPCloud/decisionengine/blob/master/doc/source/redis.rst
 
 Install decision engine and the standard modules
 ================================================
