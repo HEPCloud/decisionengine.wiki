@@ -6,29 +6,29 @@ You need to install first postgresql and then the Decision engine framework (dec
 Install postgresql
 ==================
 
-Default postgresql installed on RH7 is 9.2 which is outdated. Suggest to remove it and install 11 instead :
+Default postgresql installed on RH7 is 9.2 which is outdated. Suggest to remove it and install 12 instead :
 
 1. Remove old postgresql
 ```
 yum erase -y postgresql*
 ```   
-2. Install postgresql 11 
+2. Install postgresql 12
 ```
 yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-yum install -y postgresql11 postgresql11-server 
+yum install -y postgresql12 postgresql12-server 
 # optional, also: postgresql11-devel 
 ```
 3. Enable postgresql 
 ```
-systemctl enable postgresql-11
+systemctl enable postgresql-12
 ```
 4. Init db 
 ```
- /usr/pgsql-11/bin/postgresql-11-setup initdb
+ /usr/pgsql-12/bin/postgresql-12-setup initdb
 ```
-5. edit `/var/lib/pgsql/11/data/pg_hba.conf` like so:
+5. edit `/var/lib/pgsql/12/data/pg_hba.conf` like so:
 ```
-[root@fermicloud371 ~]# diff  /var/lib/pgsql/11/data/pg_hba.conf~ /var/lib/pgsql/11/data/pg_hba.conf 
+[root@fermicloud371 ~]# diff  /var/lib/pgsql/12/data/pg_hba.conf~ /var/lib/pgsql/12/data/pg_hba.conf 
 80c80
 < local   all             all                                     peer
 ---
@@ -46,7 +46,7 @@ systemctl enable postgresql-11
 
 6. start database 
 ```
-systemctl start postgresql-11
+systemctl start postgresql-12
 ```
 7. create decisionengine 
 ```
@@ -57,7 +57,7 @@ The schema and the connection will be created and configured during the Decision
 
 To use the database you have to add it to the environment:
 ```
-export PG_VERSION=11
+export PG_VERSION=12
 export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
 ```
 
