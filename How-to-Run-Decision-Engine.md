@@ -1,7 +1,23 @@
+To run decisionengine from the development tree or installing it via `pip` please see https://github.com/HEPCloud/decisionengine/blob/master/DEVELOPMENT.md
+
+Alternatively you can do an initial installation of decisionengine, and decisionengine_modules, using the RPMs, like operators would.
+Then you can build new RPMs from your code and update the installed ones.
+- The initial installation must be performed as root and is documented in https://hepcloud.github.io/decisionengine/index.html (and below until the referenced document is updated)
+- RPM building must happen as non privileged user and is documented in https://github.com/HEPCloud/decisionengine/blob/master/DEVELOPMENT.md
+- The RPMs will be in the dist folder and can be updated by root:
+  ```
+     rpm -U <all file names space separated> 
+  ```
+
+
+
+
+Decision Engine installation
+============================
+
 Decision engine uses postgresql database back-end.
 
 You need to install first postgresql and then the Decision engine framework (decisionengine) and install and add the standard channels (decisionengine_modules). 
-
 
 Install postgresql
 ==================
@@ -132,8 +148,8 @@ python3 -m pip install https://test-files.pythonhosted.org/packages/f4/a5/17a14b
 
 
 
-Setup your configuration
-=====================
+Configure decisionengine
+========================
 
 The default configuration file lives in `/etc/decisionengine/decision_engine.jsonnet`.
 
@@ -141,35 +157,8 @@ A number of defaults are set for you.
 
 Each datasource has its own unique schema and cannot be used with a different datasource.
 
-## Selecting your datasource
 
-### The original Decision Engine Data Source
-The original Decision Engine Data Source is setup with a config like:
-
-```json
-	"datasource": {
-	  "module": "decisionengine.framework.dataspace.datasources.postgresql",
-	  "name": "Postgresql",
-	  "config": {
-		"user": "postgres",
-		"blocking": true,
-		"host": "localhost",
-		"port": 5432,
-		"database": "decisionengine",
-		"maxconnections": 100,
-		"maxcached": 10
-		}
-	  }
-```
-
-If you use this datasource you must also load the database schema by hand.
-
-Loading the database schema:
-```
-psql -U postgres decisionengine -f /usr/share/doc/decisionengine/datasources/postgresql.sql
-```
-
-### The SQLAlchemy Data Source
+## The SQLAlchemy Data Source
 
 The SQLAlchemy Data Source is setup with a config like:
 
@@ -198,11 +187,6 @@ systemctl start decisionengine
 
 ```
 
-For versions lower than 1.6 it is
-```
-systemctl start decision-engine
-
-```
 
 Add channels to decision engine
 ===============================
@@ -269,8 +253,6 @@ Then, add the channel by placing this in `/etc/decisionengine/config.d/test_chan
 Restart decision engine to start the new channel
 ```
 systemctl restart decisionengine
-
-# The service name is decision-engine for versions older than 1.6
 ```
 
 `de-client --status` should sho the active test channel
