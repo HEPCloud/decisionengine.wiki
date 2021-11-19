@@ -2,7 +2,7 @@ To run decisionengine from the development tree or installing it via `pip` pleas
 
 Alternatively you can do an initial installation of decisionengine, and decisionengine_modules, using the RPMs, like operators would.
 Then you can build new RPMs from your code and update the installed ones.
-- The initial installation must be performed as root and is documented in https://hepcloud.github.io/decisionengine/index.html (and below until the referenced document is updated)
+- The initial installation must be performed as root and is documented in https://hepcloud.github.io/decisionengine/install.html (and below until the referenced document is updated)
 - RPM building must happen as non privileged user and is documented in https://github.com/HEPCloud/decisionengine/blob/master/DEVELOPMENT.md
 - The RPMs will be in the dist folder and can be updated by root:
   ```
