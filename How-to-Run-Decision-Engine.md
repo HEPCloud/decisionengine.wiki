@@ -112,7 +112,9 @@ vi /etc/yum.repos.d/epel.repo
 ``` 
 The complete version of the GlideinWMS installation instructions is available [here](https://opensciencegrid.org/docs/other/install-gwms-frontend/)
 A basic installation that should work is the following:
+```
 yum install glideinwms-vofrontend
+```
 2. Setup the decision engine yum repositories
 ```
 wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
