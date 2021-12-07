@@ -27,6 +27,11 @@ $ pre-commit install
 You may want to setup automatic notifications for pre-commit enabled
 repos: https://pre-commit.com/index.html#automatically-enabling-pre-commit-on-repositories
 
+And you can run manually pre-commit on all files:
+```console
+$ pre-commit run --all-files
+```
+
 ### Develop on your branch
 
 Remember to periodically sync the main github repo (HEPCloud/decisionengine) with your copy of the repo.  This can be done using pull requests in your fork on github (merge HEPCloud/decisionengine into your fork) or locally from the command line:
