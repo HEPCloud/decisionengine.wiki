@@ -6,7 +6,7 @@ Then you can build new RPMs from your code and update the installed ones.
 - RPM building must happen as non privileged user and is documented in https://github.com/HEPCloud/decisionengine/blob/master/DEVELOPMENT.md
 - The RPMs will be in the dist folder and can be updated by root:
   ```
-     rpm -U <all file names space separated> 
+  rpm -U <all file names space separated> 
   ```
 
 
@@ -24,26 +24,36 @@ Install postgresql
 
 Default postgresql installed on RH7 is 9.2 which is outdated. Suggest to remove it and install 12 instead :
 
-1. Remove old postgresql
-```
+1. Remove old PostgreSQL
+```sh
+# CentOS 7
 yum erase -y postgresql*
+
+# CentOS 8
+dnf module -y disable postgresql
 ```   
 2. Install postgresql 12
-```
+```sh
+# CentOS 7
 yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 yum install -y postgresql12 postgresql12-server 
-# optional, also: postgresql11-devel 
+
+# CentOS 8
+dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+dnf install -y postgresql12 postgresql12-server
+
+# optional, also: postgresql12-devel 
 ```
 3. Enable postgresql 
-```
+```sh
 systemctl enable postgresql-12
 ```
 4. Init db 
-```
+```sh
  /usr/pgsql-12/bin/postgresql-12-setup initdb
 ```
 5. edit `/var/lib/pgsql/12/data/pg_hba.conf` like so:
-```
+```sh
 [root@fermicloud371 ~]# diff  /var/lib/pgsql/12/data/pg_hba.conf~ /var/lib/pgsql/12/data/pg_hba.conf 
 80c80
 < local   all             all                                     peer
@@ -61,18 +71,18 @@ systemctl enable postgresql-12
 (that is setting authentication method is `trust`) 
 
 6. start database 
-```
+```sh
 systemctl start postgresql-12
 ```
 7. create decisionengine 
-```
+```sh
 createdb -U postgres decisionengine
 ```
 
 The schema and the connection will be created and configured during the Decision engine framework installation.
 
 To use the database you have to add it to the environment:
-```
+```sh
 export PG_VERSION=12
 export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
 ```
@@ -87,7 +97,7 @@ Install decision engine and the standard modules
 These instructions are to be executed by root for a system installation.
 
 1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date. 
-```
+```sh
 yum install -y http://ftp.scientificlinux.org/linux/scientific/7x/repos/x86_64/yum-conf-softwarecollections-2.0-1.el7.noarch.rpm
 yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 # gcc, swig and make are needed for dependencies (jsonnet)
@@ -112,23 +122,23 @@ vi /etc/yum.repos.d/epel.repo
 ``` 
 The complete version of the GlideinWMS installation instructions is available [here](https://opensciencegrid.org/docs/other/install-gwms-frontend/)
 A basic installation that should work is the following:
-```
+```sh
 yum install glideinwms-vofrontend
 ```
 2. Setup the decision engine yum repositories
-```
+```sh
 wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
 wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud-dev.repo
 ```
 3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
-```
+```sh
 yum install decisionengine
 yum install decisionengine_modules
 # The modules RPM was renamed. For versions <1.7 use instead
 yum install decisionengine-standard-library
 ```
 4. Install the required Python packages (these are taken from setup.py)
-```
+```sh
 # from decisionengine
 python3 -m pip install jsonnet tabulate toposort structlog
 python3 -m pip install wheel DBUtils sqlalchemy
@@ -186,7 +196,7 @@ Start decision engine
 
 
 Start the service
-```
+```sh
 systemctl start decisionengine
 
 ```
@@ -201,7 +211,7 @@ You can add channels by adding configuration files in `/etc/decisionengine/confi
 Here is a simple test channel configuration. 
 This test channel is using some NOP classes currently defined in the unit tests and not distributed. 
 First, you need to copy these classes from the Git repository. You :
-```
+```sh
 cd YOUR_decisionengine_REPO
 # OR download the files from GitHub
 mkdir /tmp/derepo
@@ -255,7 +265,7 @@ Then, add the channel by placing this in `/etc/decisionengine/config.d/test_chan
 ```
 
 Restart decision engine to start the new channel
-```
+```sh
 systemctl restart decisionengine
 ```
 
