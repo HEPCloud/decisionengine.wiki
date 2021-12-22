@@ -12,7 +12,7 @@ Because any shared information - like metrics - in a multiprocess application ca
 ## Running Decision Engine executable directly
 If running the Decision Engine executable directly (not through systemd), this can be done by scripting up something like the following:
 
-```
+```sh
 export PROMETHEUS_MULTIPROC_DIR="/tmp/prometheus_metrics/" 
 rm -Rf ${PROMETHEUS_MULTIPROC_DIR}
 mkdir -p ${PROMETHEUS_MULTIPROC_DIR}
@@ -49,14 +49,13 @@ Adding these to the code is very simple, and involves two steps:
     2. Simple help text explaining what the metric is measuring
     3. (Optional) Labels that can be used to differentiate the same measurements of two different instances (for example, to differentiate which channel is being started when measuring channel startup time).
     So for example, a metric instantiation could look like:
-```
-START_CHANNEL_HISTOGRAM = Histogram(     "de_client_start_channel_duration_seconds", "Time to run de-client    
---start-channel", ["channel_name"])
+```python
+START_CHANNEL_HISTOGRAM = Histogram("de_client_start_channel_duration_seconds", "Time to run de-client --start-channel", ["channel_name"])
 ```
 2. Instrumenting the code with this metric:  This can be done in a variety of ways.  A couple of examples will be detailed here, but for more details, please refer to the Prometheus python library documentation here: (https://github.com/prometheus/client_python#instrumenting).  
     1. Calling a method on a metric class to record a value directly: One can simply set the value of an instantiated metric, for example, a Gauge `MY_GAUGE`, anywhere in the code by using the following call:  `MY_GAUGE.set(42)`.  To add further dimensionality using labels, the call could look like this:  `MY_GAUGE.labels(my_label_value).set(42)`.
     2. Calling a method on a metric class as a context manager:   For example, if using the Histogram metric, such as our example instance above `START_CHANNEL_HISTOGRAM`, we can record a time duration to that metric by doing the following: 
-```
+```python
 with START_CHANNEL_HISTOGRAM.labels(channel_name).time():
     do_something_that_starts_channel()
 ```
@@ -68,7 +67,7 @@ The metrics are exposed via the XML-RPC server that is the main Decision Engine 
 # Exposition of metrics (HTTP)
 The metrics that have been collected are exposed via HTTP through the CherryPy (https://docs.cherrypy.dev) webserver that, by default, runs on port 8000.  This port is configurable in the Decision Engine configuration file (/etc/decisionengine/decisionengine.jsonnet by default), under the `webserver.port` entry.  You can view the metrics by running the following:
 
-```
+```sh
 $ curl localhost:8000/metrics
 ```
 
@@ -79,7 +78,7 @@ To opt out of exposing the metrics via the webserver or XML-RPC calls, there is 
 
 Passing the `--no-webserver` flag can be done either directly, or via systemd.  To do the latter, simply add a line to the service environment file (by default `/etc/sysconfig/decisionengine`), that reads:
 
-```
+```sh
 DE_OPTS=”--no-webserver”
 ```
 
