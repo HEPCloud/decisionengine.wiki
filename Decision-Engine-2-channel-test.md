@@ -4,7 +4,7 @@ On FermiCloud setup your VM, during the setup make sure to include in your setup
 The Security Group can also be added later in case you already have a running VM.
 
 ## Decision Engine setup
-Now set up Decision Engine as described [here](https://hepcloud.github.io/decisionengine/install.html), using the SQLAlchemy setup.
+Now set up Decision Engine as described [here](https://hepcloud.github.io/decisionengine/install.html), making sure to have SQLAlchemy and Redis set up.
 
 Make sure to install following packages:
 ```
