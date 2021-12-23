@@ -62,7 +62,7 @@ with START_CHANNEL_HISTOGRAM.labels(channel_name).time():
 
 # Exposition of metrics (XML-RPC)
 
-The metrics are exposed via the XML-RPC server that is the main Decision Engine server with a simple command:  `de-client –metrics`.  This will simply print out the plaintext values of the metrics at call-time.
+The metrics are exposed via the XML-RPC server that is the main Decision Engine server with a simple command:  `de-client –metrics`.  This will simply run the `display_metrics` function from the `decisionengine.framework.util.metrics` module, which prints out the plaintext values of the metrics at call-time.
 
 # Exposition of metrics (HTTP)
 The metrics that have been collected are exposed via HTTP through the CherryPy (https://docs.cherrypy.dev) webserver that, by default, runs on port 8000.  This port is configurable in the Decision Engine configuration file (/etc/decisionengine/decisionengine.jsonnet by default), under the `webserver.port` entry.  You can view the metrics by running the following:
@@ -71,7 +71,7 @@ The metrics that have been collected are exposed via HTTP through the CherryPy (
 $ curl localhost:8000/metrics
 ```
 
-This will print out the same metrics output as the XML-RPC call will.  This is the recommended path for scraping the metrics with a prometheus server, or other metrics framework.
+This will run the same method as `de_client --metrics` would (`DecisionEngine.rpc_metrics`), which prints out the same plaintext metrics output.  This is the recommended path for scraping the metrics with a prometheus server, or other metrics framework.
 
 # Turning off metrics exposition
 To opt out of exposing the metrics via the webserver or XML-RPC calls, there is a `--no-webserver` flag.  This is named as such, because the metrics will still be collected, and can be accessed by the operator on the filesystem, but they will not be exposed via the webserver or `de-client` calls.
