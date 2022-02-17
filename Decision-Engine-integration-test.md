@@ -104,6 +104,7 @@ priority=99
 vi /etc/yum.repos.d/epel.repo
 ```
 
+2. Install GlideinWMS components
 The complete version of the GlideinWMS installation instructions is available [here](https://opensciencegrid.org/docs/other/install-gwms-frontend/)
 
 A minimal GlideinWMS installation for Decision Engine is the following:
@@ -114,7 +115,7 @@ yum --enablerepo=osg-development -y install glideinwms-vofrontend-libs glideinwm
     glideinwms-usercollector glideinwms-vofrontend-core glideinwms-vofrontend-httpd httpd globus-proxy-utils
 ```
 
-### Install other utilities
+3. Install other utilities
 
 ```
 yum -y install fermilab-util_kx509
