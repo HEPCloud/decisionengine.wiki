@@ -120,16 +120,6 @@ yum --enablerepo=osg-development -y install glideinwms-vofrontend-libs glideinwm
 yum -y install fermilab-util_kx509
 ```
 
-### Install Redis
-
-Install and start the message broker (Redis) as pod container.
-```
-yum install podman
-podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --loglevel warning
-```
-
-More details about Redis are available in this [redis document](https://hepcloud.github.io/decisionengine/redis.html).
-
 ### Install Decision Engine and the standard modules
 
 (Following instructions are for Decision Engine 2.0 pre-release)  
@@ -148,3 +138,165 @@ yum -y install decisionengine-* decisionengine_modules-*
 ```
 
 
+## decisionengine user setup
+
+To complete the setup, it is necessary to install some Python dependencies.  
+To avoid to pollute the system Python we will install them for the `decisionengine` user who is running the service.
+
+```
+ksu decisionengine -e /bin/bash
+python3 -m pip install --upgrade pip setuptools wheel --user
+python3 -m pip install --user jsonnet==0.17.0
+python3 -m pip install --user tabulate toposort structlog
+python3 -m pip install --user "bill-calculator-hep>=0.1.4" "boto3>=1.17.10"
+python3 -m pip install --user "gcs-oauth2-boto-plugin>=2.7" "google-api-python-client>=1.12.8"
+python3 -m pip install --user "google_auth<2dev,>=1.16.0" "urllib3>=1.26.2"
+python3 -m pip install --user wheel DBUtils sqlalchemy
+python3 -m pip install --user pandas==1.1.5 numpy==1.19.5
+python3 -m pip install --user "psycopg2-binary >= 2.8.6; platform_python_implementation == 'CPython'"
+python3 -m pip install --user "psycopg2cffi >= 2.9.0; platform_python_implementation == 'PyPy'"
+python3 -m pip install --user boto3 google_auth google-api-python-client
+python3 -m pip install --user gcs-oauth2-boto-plugin
+python3 -m pip install --user "cherrypy>=18.6.0" "kombu[redis]>=5.1.0" "prometheus-client>=0.10.0"
+```
+
+### Setup proxies
+
+* Create the frontend proxy:
+
+```
+pushd /etc/grid-security/
+grid-proxy-init -cert hostcert.pem -key hostkey.pem -valid 999:0 -out /var/tmp/fe_proxy
+popd
+```
+
+* Create the user proxy:
+```
+export X509_USER_PROXY=/var/tmp/vo_proxy
+kinit <user> #this is needed if you don't have your kerberos ticker forwarded
+kx509
+voms-proxy-init -rfc -dont-verify-ac -noregen -voms fermilab -valid 120:0
+```
+
+* Set proper permission and ownership for the proxies (as `root` user):
+```
+chmod 600 /var/tmp/vo_proxy /var/tmp/fe_proxy
+chown decisionengine: /var/tmp/vo_proxy /var/tmp/fe_proxy
+```
+
+## Decision Engine configuration
+
+Configuration templates are available in the [contrib repository](https://github.com/HEPCloud/contrib/tree/master/integration_test).  
+
+Files from the folder `decisionengine` go in the directory `/etc/decisionengine`.  
+There are two file to edit, `job_classification.libsonnet` and `glideinwms.libsonnet`, there is a placeholder `@FERMICLOUDNODE@` that needs to be replaced with the fermicloud host name.
+
+The `condor_mapfile` template from the folder `condor` goes in `/etc/condor/certs/condor_mapfile`.  
+This template also has placeholders that needs to be replaced with the fermicloud host DN and the user DN.  
+To make sure to have the right DNs, they can be retrieved with:
+* the host DN 
+```
+openssl x509 -noout -subject -in  /var/tmp/fe_proxy | cut -c 10- | sed -re 's#/CN=[0-9]{8,10}##g'
+```
+* the user DN 
+```
+openssl x509 -noout -subject -in  /var/tmp/vo_proxy | cut -c 10- | sed -re 's#/CN=[0-9]{8,10}##g'
+```
+
+## Start required services
+In order to run Decision Engine, it is needed to start some services
+
+```
+systemctl start httpd
+systemctl start condor
+systemctl start fetch-crl-cron
+systemctl start fetch-crl-boot
+```
+
+### Setup Redis
+
+Install and start the message broker (Redis) as pod container.
+```
+yum install podman
+podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --loglevel warning
+```
+More details about Redis are available in this [redis document](https://hepcloud.github.io/decisionengine/redis.html).
+
+## Create GWMS frontend configuration
+For this step we need to run:
+```
+chown -R decisionengine: /var/lib/gwms-frontend
+systemctl start decisionengine
+ksu decisionengine -e /usr/bin/python3 /usr/lib/python3.6/site-packages/decisionengine_modules/glideinwms/configure_gwms_frontend.py
+```
+This command will create the file `/var/lib/gwms-frontend/vofrontend/de_frontend_config`
+
+At this point we need to stop decisionengine service and Redis
+```
+systemctl stop decisionengine
+podman exec -it decisionengine-redis redis-cli FLUSHALL
+podman stop decisionengine-redis
+```
+
+Now all should be ready to run Decision Engine.
+
+# Run Decision Engine integration test
+
+The procedure to run Decision Engine is as follow:
+* Reset decisionengine DB:
+```
+dropdb -U postgres decisionengine
+createdb -U postgres decisionengine
+```
+* Clean up Redis and start it:
+```
+podman start decisionengine-redis
+podman exec -it decisionengine-redis redis-cli FLUSHALL
+podman restart decisionengine-redis
+```
+
+* Start decisionengine service and check its status:
+```
+systemctl start decisionengine
+sleep 5
+systemctl status decisionengine
+```
+
+## Submit a test job
+
+If decisionengine service is running we can submit test jobs.
+
+* Make sure the channel is `STEADY`
+```
+ksu decisionengine -e /bin/bash
+de-client --status
+# or
+de-client --status | grep -i state
+```
+
+* prepare a Condor submission file `mytest.submit` with the following content:
+```
+#  A test Condor submission file - mytest.submit
+executable = /bin/hostname
+universe = vanilla
++DESIRED_Sites = "ITB_FC_CE2"
+log = test.log
+output = test.out.$(Cluster).$(Process)
+error = test.err.$(Cluster).$(Process)
+queue 1
+```
+
+* submit the test job
+```
+condor_submit mytest.submit
+```
+
+* check jobs in the queue
+```
+condor_q
+```
+* check for available glideins
+```
+condor_status
+```
+after test jobs are submitted it will take few minutes (usually no more than 10 minutes) to get some glideins and then the job running.
