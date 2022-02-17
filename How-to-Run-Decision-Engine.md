@@ -132,6 +132,9 @@ Note that from 2.0 release and onwards the decisionengine_modules rpm yum instal
 wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
 wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud-dev.repo
 ```
+Note the above repos are only accessible on the site of Fermilab.  There is an alternative place on github
+to get the rpms if you are off site.
+
 3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
 ```sh
 yum install decisionengine
