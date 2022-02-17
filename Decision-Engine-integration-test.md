@@ -110,9 +110,11 @@ The complete version of the GlideinWMS installation instructions is available [h
 A minimal GlideinWMS installation for Decision Engine is the following:
 
 ```
-yum --enablerepo=osg-development -y install glideinwms-vofrontend-libs glideinwms-vofrontend-glidein \
-    voms-clients-cpp osg-ca-certs fetch-crl vo-client glideinwms-minimal-condor glideinwms-userschedd \
-    glideinwms-usercollector glideinwms-vofrontend-core glideinwms-vofrontend-httpd httpd globus-proxy-utils
+yum --enablerepo=osg-development -y install glideinwms-vofrontend-libs \
+    glideinwms-vofrontend-glidein voms-clients-cpp osg-ca-certs \
+    fetch-crl vo-client glideinwms-minimal-condor glideinwms-userschedd \
+    glideinwms-usercollector glideinwms-vofrontend-core \
+    glideinwms-vofrontend-httpd httpd globus-proxy-utils
 ```
 
 3. Install other utilities
