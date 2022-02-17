@@ -120,7 +120,7 @@ yum --enablerepo=osg-development -y install glideinwms-vofrontend-libs glideinwm
 yum -y install fermilab-util_kx509
 ```
 
-### Install Decision Engine and the standard modules
+## Install Decision Engine and the standard modules
 
 (Following instructions are for Decision Engine 2.0 pre-release)  
 
