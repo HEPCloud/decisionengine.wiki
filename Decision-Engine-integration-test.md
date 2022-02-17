@@ -178,7 +178,7 @@ kx509
 voms-proxy-init -rfc -dont-verify-ac -noregen -voms fermilab -valid 120:0
 ```
 
-* Set proper permission and ownership for the proxies (as `root` user):
+* Set proper permission and ownership for the proxies:
 ```
 chmod 600 /var/tmp/vo_proxy /var/tmp/fe_proxy
 chown decisionengine: /var/tmp/vo_proxy /var/tmp/fe_proxy
