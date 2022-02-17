@@ -125,6 +125,8 @@ A basic installation that should work is the following:
 ```sh
 yum install glideinwms-vofrontend
 ```
+Note that from 2.0 release and onwards the decisionengine_modules rpm yum install will pull in the 2 glideinwms rpms it needs plus all their dependencies and installing the top level glideinwms-vofrontend rpm separately is no longer necessary.
+
 2. Setup the decision engine yum repositories
 ```sh
 wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
