@@ -234,11 +234,11 @@ ksu decisionengine -e /usr/bin/python3 /usr/lib/python3.6/site-packages/decision
 ```
 This command will create the file `/var/lib/gwms-frontend/vofrontend/de_frontend_config`
 
-At this point we need to stop decisionengine service and Redis
+At this point we need to stop decisionengine service and remove the Redis container:
 ```
 systemctl stop decisionengine
-podman exec -it decisionengine-redis redis-cli FLUSHALL
 podman stop decisionengine-redis
+podman rm <container id>
 ```
 
 Now all should be ready to run Decision Engine.
@@ -251,11 +251,9 @@ The procedure to run Decision Engine is as follow:
 dropdb -U postgres decisionengine
 createdb -U postgres decisionengine
 ```
-* Clean up Redis and start it:
+* Run Redis container:
 ```
-podman start decisionengine-redis
-podman exec -it decisionengine-redis redis-cli FLUSHALL
-podman restart decisionengine-redis
+podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --loglevel warning
 ```
 
 * Start decisionengine service and check its status:
@@ -303,3 +301,11 @@ condor_q
 condor_status
 ```
 after test jobs are submitted it will take few minutes (usually no more than 10 minutes) to get some glideins and then the job running.
+
+## Stop Decision Engine service
+Finally to stop Decision Engine service and remove the Redis container:
+```
+systemctl stop decisionengine.service
+podman stop decisionengine-redis
+podman rm <container id>
+```
