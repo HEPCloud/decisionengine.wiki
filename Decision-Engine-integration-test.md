@@ -17,7 +17,7 @@ Decision Engine uses a PostgreSQL database back-end and Redis as message broker 
 
 IT is need to install first PostgreSQL, Redis, and then the Decision engine framework (decisionengine) and then the standard channels (decisionengine_modules).
 
-The following instructions assume a system installation, performed as `root`, while `decisionengine` will run as the `decisionengine` user.
+This document assumes a system installation performed as `root`, while decisionengine service will run as `decisionengine` user.
 
 ### Install PostgreSQL
 
