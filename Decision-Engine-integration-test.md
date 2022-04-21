@@ -1,9 +1,8 @@
-:warning: **(Work in progress)** :warning:
 # Decision Engine installation
 
 ## VM setup (FermiCloud)
-On FermiCloud setup your VM and make sure to include in your setup "_gwms-ports_" Security Group. This will allow GlideinWMS to work properly with your VM.
-In case you already have a VM to repurpose for DE, the Security Group can still be added to an existing VM.
+On FermiCloud, setup the VM and make sure to include in the setup the "_gwms-ports_" Security Group. This will allow GlideinWMS to work properly with the VM.
+In case an existing VM is repurposed for DE, the Security Group can still be added to the VM.
 
 
 ## Decision Engine installation
@@ -12,13 +11,13 @@ The general installation guide for Decision Engine is available [here](https://h
 
 ### Install and configure Decision Engine to run the integration test.
 
-Below there are instructions to install and configure Decision Engine to run the integration test.
+For convenience, below are instructions to install and configure Decision Engine to run integration test.
 
-Decision engine uses a PostgreSQL database back-end and Redis as message broker and cache.
+Decision Engine uses a PostgreSQL database back-end and Redis as message broker and cache.
 
-You need to install first PostgreSQL, Redis, and then the Decision engine framework (decisionengine) and install and add the standard channels (decisionengine_modules).
+IT is need to install first PostgreSQL, Redis, and then the Decision engine framework (decisionengine) and then the standard channels (decisionengine_modules).
 
-The following instructions assume a system installation, performed as `root`. decisionengine will run as the `decisionengine` user.
+The following instructions assume a system installation, performed as `root`, while `decisionengine` will run as the `decisionengine` user.
 
 ### Install PostgreSQL
 
@@ -69,9 +68,9 @@ systemctl start postgresql-12
 ```
 createdb -U postgres decisionengine
 ```
-The schema and the connection will be created and configured during the Decision engine framework installation.
+The schema and the connection will be created and configured during the Decision Engine framework installation.
 
-To use the database you have to add it to the environment
+To use the database it is needed to add it to the environment
 ```
 export PG_VERSION=12
 export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
@@ -79,7 +78,7 @@ export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
 
 ## Install Decision Engine prerequisites
 
-1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date.
+1. Prerequisites setup. Make sure that required yum repositories and some required packages (python3, gcc, ...) are installed and up to date.
 ```
 yum install -y http://ftp.scientificlinux.org/linux/scientific/7x/repos/x86_64/yum-conf-softwarecollections-2.0-1.el7.noarch.rpm
 yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
@@ -90,7 +89,7 @@ yum -y install python3 python3-pip python3-setuptools python3-wheel \
 python3 -m pip install --upgrade --user pip
 python3 -m pip install --upgrade --user setuptools wheel setuptools-scm[toml]
 
-# To install the modules you will also need GlideinWMS Frontend, which is in the OSG repository.
+# To install the modules it also needs GlideinWMS Frontend, which is in the OSG repository.
 # Assuming the use of OSG 3.5 that supports both GSI and tokens, here is a brief summary of the setup:
 yum install -y yum-priorities
 yum install -y https://repo.opensciencegrid.org/osg/3.5/osg-3.5-el7-release-latest.rpm
@@ -131,7 +130,7 @@ Decision Engine RPMs are made available as release assets in GitHub.
 * Decision Engine [release assets](https://github.com/HEPCloud/decisionengine/releases).
 * Decision Engine modules [release assets](https://github.com/HEPCloud/decisionengine_modules/releases)
 
-RPMs for Decision Engine 2.0 pre-release:
+RPMs for Decision Engine 2.0 Release-Candidate:
 * Decision Engine RPM is available [here](https://github.com/HEPCloud/decisionengine/releases/download/1.7.99.post1/decisionengine-1.7.99.post1-1.noarch.rpm)
 * Decision Engine modules RPM is available [here](https://github.com/HEPCloud/decisionengine_modules/releases/download/1.7.99.post1/decisionengine_modules-1.7.99.post1-1.noarch.rpm)
 
@@ -144,7 +143,7 @@ yum -y install decisionengine-* decisionengine_modules-*
 ## decisionengine user setup
 
 To complete the setup, it is necessary to install some Python dependencies.  
-To avoid to pollute the system Python we will install them for the `decisionengine` user who is running the service.
+To avoid to pollute the system Python, install them for the `decisionengine` user who is running the service.
 
 ```
 ksu decisionengine -e /bin/bash
@@ -176,7 +175,7 @@ popd
 * Create the user proxy:
 ```
 export X509_USER_PROXY=/var/tmp/vo_proxy
-kinit <user> #this is needed if you don't have your kerberos ticker forwarded
+kinit <user_principal> #this is needed if the kerberos ticket is not forwarded
 kx509
 voms-proxy-init -rfc -dont-verify-ac -noregen -voms fermilab -valid 120:0
 ```
@@ -195,7 +194,7 @@ Files from the folder `decisionengine` go in the directory `/etc/decisionengine`
 There are two file to edit, `job_classification.libsonnet` and `glideinwms.libsonnet`, there is a placeholder `@FERMICLOUDNODE@` that needs to be replaced with the fermicloud host name.
 
 The `condor_mapfile` template from the folder `condor` goes in `/etc/condor/certs/condor_mapfile`.  
-This template also has placeholders that needs to be replaced with the fermicloud host DN and the user DN.  
+This template also has placeholders that need to be replaced with the fermicloud host DN and the user DN.  
 To make sure to have the right DNs, they can be retrieved with:
 * the host DN 
 ```
@@ -226,7 +225,7 @@ podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --logle
 More details about Redis are available in this [redis document](https://hepcloud.github.io/decisionengine/redis.html).
 
 ## Create GWMS frontend configuration
-For this step we need to run:
+For this step it is needed to run:
 ```
 chown -R decisionengine: /var/lib/gwms-frontend
 systemctl start decisionengine
@@ -234,7 +233,7 @@ ksu decisionengine -e /usr/bin/python3 /usr/lib/python3.6/site-packages/decision
 ```
 This command will create the file `/var/lib/gwms-frontend/vofrontend/de_frontend_config`
 
-At this point we need to stop decisionengine service and remove the Redis container:
+At this point it is needed to stop decisionengine service and remove the Redis container:
 ```
 systemctl stop decisionengine
 podman stop decisionengine-redis
@@ -265,14 +264,12 @@ systemctl status decisionengine
 
 ## Submit a test job
 
-If decisionengine service is running we can submit test jobs.
+If decisionengine service is running, it is possible to submit test jobs.
 
-* Make sure the channel is `STEADY`
+* Make sure channel and sources are `STEADY`
 ```
 ksu decisionengine -e /bin/bash
 de-client --status
-# or
-de-client --status | grep -i state
 ```
 
 * prepare a Condor submission file `mytest.submit` with the following content:
