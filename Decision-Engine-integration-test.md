@@ -124,15 +124,13 @@ yum -y install fermilab-util_kx509
 
 ## Install Decision Engine and the standard modules
 
-(Following instructions are for Decision Engine 2.0 pre-release)  
-
 Decision Engine RPMs are made available as release assets in GitHub.
 * Decision Engine [release assets](https://github.com/HEPCloud/decisionengine/releases).
 * Decision Engine modules [release assets](https://github.com/HEPCloud/decisionengine_modules/releases)
 
-RPMs for Decision Engine 2.0 Release-Candidate:
-* Decision Engine RPM is available [here](https://github.com/HEPCloud/decisionengine/releases/download/1.7.99.post1/decisionengine-1.7.99.post1-1.noarch.rpm)
-* Decision Engine modules RPM is available [here](https://github.com/HEPCloud/decisionengine_modules/releases/download/1.7.99.post1/decisionengine_modules-1.7.99.post1-1.noarch.rpm)
+RPMs for Decision Engine 2.0.0:
+* Decision Engine RPM is available [here](https://github.com/HEPCloud/decisionengine/releases/download/2.0.0/decisionengine-2.0.0-1.noarch.rpm)
+* Decision Engine modules RPM is available [here](https://github.com/HEPCloud/decisionengine_modules/releases/download/2.0.0/decisionengine_modules-2.0.0-1.noarch.rpm)
 
 Install Decision Engine RPMs
 ```
