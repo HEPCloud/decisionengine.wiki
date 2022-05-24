@@ -158,6 +158,7 @@ python3 -m pip install --user "psycopg2cffi >= 2.9.0; platform_python_implementa
 python3 -m pip install --user boto3 google_auth google-api-python-client
 python3 -m pip install --user gcs-oauth2-boto-plugin
 python3 -m pip install --user "cherrypy>=18.6.0" "kombu[redis]>=5.1.0" "prometheus-client>=0.10.0"
+python3 -m pip install --user "psutil>=5.8.0"
 ```
 
 ### Setup proxies
