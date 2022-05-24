@@ -156,6 +156,7 @@ python3 -m pip install gcs-oauth2-boto-plugin
 # Condor should be already there from the RPM, if not add: python3 -m pip install htcondor
 # bill-calculator-hep is only for versions >= 1.7
 python3 -m pip install bill-calculator-hep
+python3 -m pip install psutil
 
 # The following are additional requirements for v1.6 and earlier
 python3 -m pip install boto packaging
