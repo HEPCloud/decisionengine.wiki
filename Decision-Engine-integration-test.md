@@ -18,6 +18,7 @@ Decision Engine uses a PostgreSQL database back-end and Redis as message broker 
 IT is need to install first PostgreSQL, Redis, and then the Decision engine framework (decisionengine) and then the standard channels (decisionengine_modules).
 
 This document assumes a system installation performed as `root`, while _decisionengine service_ will run as `decisionengine` user.
+All commands are supposed to be executed as `root`, unless differently stated.
 
 ### Install PostgreSQL
 
@@ -30,7 +31,7 @@ yum erase -y postgresql*
 ```
 yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 yum install -y postgresql12 postgresql12-server
-# optional, also: postgresql11-devel
+# optional, also: postgresql12-devel
 ```
 3. Enable postgresql
 ```
@@ -160,6 +161,7 @@ python3 -m pip install --user gcs-oauth2-boto-plugin
 python3 -m pip install --user "cherrypy>=18.6.0" "kombu[redis]>=5.1.0" "prometheus-client>=0.10.0"
 python3 -m pip install --user "psutil>=5.8.0"
 ```
+Now the `decisionengine` session can be closed to get back to the `root` session. 
 
 ### Setup proxies
 
@@ -297,6 +299,8 @@ condor_q
 condor_status
 ```
 after test jobs are submitted it will take few minutes (usually no more than 10 minutes) to get some glideins and then the job running.
+
+Now the `decisionengine` session can be closed to get back to the `root` session. 
 
 ## Stop Decision Engine service
 Finally to stop Decision Engine service and remove the Redis container:
