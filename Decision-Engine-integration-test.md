@@ -123,6 +123,16 @@ yum --enablerepo=osg-development -y install glideinwms-vofrontend-libs \
 yum -y install fermilab-util_kx509
 ```
 
+## Start required services
+In order to run Decision Engine, it is needed to start some services
+
+```
+systemctl start httpd
+systemctl start condor
+systemctl start fetch-crl-cron
+systemctl start fetch-crl-boot
+```
+
 ## Install Decision Engine and the standard modules
 
 Decision Engine RPMs are made available as release assets in GitHub.
@@ -204,16 +214,6 @@ openssl x509 -noout -subject -in  /var/tmp/fe_proxy | cut -c 10- | sed -re 's#/C
 * the user DN 
 ```
 openssl x509 -noout -subject -in  /var/tmp/vo_proxy | cut -c 10- | sed -re 's#/CN=[0-9]{8,10}##g'
-```
-
-## Start required services
-In order to run Decision Engine, it is needed to start some services
-
-```
-systemctl start httpd
-systemctl start condor
-systemctl start fetch-crl-cron
-systemctl start fetch-crl-boot
 ```
 
 ### Setup Redis
