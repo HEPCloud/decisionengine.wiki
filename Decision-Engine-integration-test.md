@@ -130,7 +130,7 @@ In order to run Decision Engine, it is needed to start some services
 systemctl start httpd
 systemctl start condor
 systemctl start fetch-crl-cron
-systemctl start fetch-crl-boot
+systemctl enable fetch-crl-boot
 ```
 
 ## Install Decision Engine and the standard modules
