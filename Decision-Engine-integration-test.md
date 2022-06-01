@@ -165,7 +165,6 @@ python3 -m pip install --user "google_auth<2dev,>=1.16.0" "urllib3>=1.26.2"
 python3 -m pip install --user wheel DBUtils sqlalchemy
 python3 -m pip install --user pandas==1.1.5 numpy==1.19.5
 python3 -m pip install --user "psycopg2-binary >= 2.8.6; platform_python_implementation == 'CPython'"
-python3 -m pip install --user "psycopg2cffi >= 2.9.0; platform_python_implementation == 'PyPy'"
 python3 -m pip install --user boto3 google_auth google-api-python-client
 python3 -m pip install --user gcs-oauth2-boto-plugin
 python3 -m pip install --user "cherrypy>=18.6.0" "kombu[redis]>=5.1.0" "prometheus-client>=0.10.0"
