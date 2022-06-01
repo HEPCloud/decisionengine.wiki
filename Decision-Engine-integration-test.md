@@ -177,14 +177,15 @@ Now the `decisionengine` session can be closed to get back to the `root` session
 * Create the frontend proxy:
 
 ```
+mkdir /var/de/
 pushd /etc/grid-security/
-grid-proxy-init -cert hostcert.pem -key hostkey.pem -valid 999:0 -out /var/tmp/fe_proxy
+grid-proxy-init -cert hostcert.pem -key hostkey.pem -valid 999:0 -out /var/de/fe_proxy
 popd
 ```
 
 * Create the user proxy:
 ```
-export X509_USER_PROXY=/var/tmp/vo_proxy
+export X509_USER_PROXY=/var/de/vo_proxy
 kinit <user_principal> #this is needed if the kerberos ticket is not forwarded
 kx509
 voms-proxy-init -rfc -dont-verify-ac -noregen -voms fermilab -valid 120:0
@@ -192,8 +193,8 @@ voms-proxy-init -rfc -dont-verify-ac -noregen -voms fermilab -valid 120:0
 
 * Set proper permission and ownership for the proxies:
 ```
-chmod 600 /var/tmp/vo_proxy /var/tmp/fe_proxy
-chown decisionengine: /var/tmp/vo_proxy /var/tmp/fe_proxy
+chmod 600 /var/de/vo_proxy /var/de/fe_proxy
+chown decisionengine: /var/de/vo_proxy /var/de/fe_proxy
 ```
 
 ## Decision Engine configuration
@@ -208,11 +209,11 @@ This template also has placeholders that need to be replaced with the fermicloud
 To make sure to have the right DNs, they can be retrieved with:
 * the host DN 
 ```
-openssl x509 -noout -subject -in  /var/tmp/fe_proxy | cut -c 10- | sed -re 's#/CN=[0-9]{8,10}##g'
+openssl x509 -noout -subject -in  /var/de/fe_proxy | cut -c 10- | sed -re 's#/CN=[0-9]{8,10}##g'
 ```
 * the user DN 
 ```
-openssl x509 -noout -subject -in  /var/tmp/vo_proxy | cut -c 10- | sed -re 's#/CN=[0-9]{8,10}##g'
+openssl x509 -noout -subject -in  /var/de/vo_proxy | cut -c 10- | sed -re 's#/CN=[0-9]{8,10}##g'
 ```
 
 ### Setup Redis
