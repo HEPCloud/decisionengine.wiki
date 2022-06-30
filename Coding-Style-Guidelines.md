@@ -1,8 +1,9 @@
 # HEPCloud Decision Engine Python Style Guide
 
-The goal of this style guide is to help produce clear, consistent and correct  Python code.
+The goal of this style guide is to help produce clear, consistent, and correct Python code.
 We have based our guidelines on the [Google Python Style Guidelines](https://google.github.io/styleguide/pyguide.html)
 which are themselves based on [PEP 8](https://www.python.org/dev/peps/pep-0008).
+The [Black code formatter](https://github.com/psf/black) is also applied to the code to further improve consistency.
 
 # Modifications to the Google style guidelines
 
@@ -47,7 +48,6 @@ from decisionengine.framework.dataspace import *
 Reinforcing [3.14](https://google.github.io/styleguide/pyguide.html#314-statements). Generally only one statement per line. Loops/conditional blocks should not be one-liners:
 
 Do: 
-
 ```
 if foo :
   baz()
@@ -58,7 +58,6 @@ for _ in range(10):
 ```
 
 rather than:
-
 ```
 if foo: baz()
 
@@ -68,8 +67,7 @@ for _ in range(10): baz()
 
 ## Class names 
 
-Following PEP8 CamelStyle class names. No underscores. If class name should contain an acronym capitalize only the first letter, like so:
-
+Following PEP8 CamelStyle class names. No underscores. If the class name should contain an acronym capitalize only the first letter, like so:
 ```
 class GceBillingCalculator
 ```
