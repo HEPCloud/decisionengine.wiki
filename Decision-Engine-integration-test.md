@@ -1,7 +1,7 @@
 # Decision Engine installation
 
 ## VM setup (FermiCloud)
-On FermiCloud, setup the VM and make sure to include in the setup the "_gwms-ports_" Security Group. This will allow GlideinWMS to work properly with the VM.
+On FermiCloud, setup the VM and make sure to include in the setup the "_gwms-ports_" and "_ extra_http_portsp_" Security Groups. This will allow GlideinWMS to work properly with the VM.
 In case an existing VM is repurposed for DE, the Security Group can still be added to the VM.
 
 
