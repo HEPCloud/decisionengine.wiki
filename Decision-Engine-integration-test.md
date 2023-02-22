@@ -8,11 +8,9 @@ In case an existing VM is repurposed for DE, the Security Group can still be add
 ## Decision Engine installation
 The general installation guide for Decision Engine is available [here](https://hepcloud.github.io/decisionengine/install.html).
 
+For convenience below are instructions to install and configure Decision Engine to run integration tests.
 
 ### Install and configure Decision Engine to run the integration test.
-
-For convenience, below are instructions to install and configure Decision Engine to run integration test.
-
 Decision Engine uses a PostgreSQL database back-end and Redis as message broker and cache.
 
 It is need to install first PostgreSQL, Redis, and then the Decision engine framework (decisionengine) and then the standard channels (decisionengine_modules).
