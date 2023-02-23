@@ -3,7 +3,10 @@
 ## VM setup (FermiCloud)
 On FermiCloud, setup the VM and make sure to include in the setup the "_gwms-ports_" and "_extra_http_portsp_" Security Groups. This will allow GlideinWMS to work properly with the VM.
 In case an existing VM is repurposed for DE, the Security Group can still be added to the VM.
-
+For good measure make sure the VM is up-to-date
+```
+yum update -y
+```
 
 ## Decision Engine installation
 The general installation guide for Decision Engine is available [here](https://hepcloud.github.io/decisionengine/install.html).
@@ -80,6 +83,7 @@ export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
 1. Prerequisites setup. Make sure that required yum repositories and some required packages (python3, gcc, ...) are installed and up to date.
 ```
 yum install -y http://ftp.scientificlinux.org/linux/scientific/7x/repos/x86_64/yum-conf-softwarecollections-2.0-1.el7.noarch.rpm
+# epel-release-latest-7 could already be installed
 yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 # gcc, swig and make are needed for dependencies (jsonnet)
 yum -y install python3 python3-pip python3-setuptools python3-wheel \
@@ -89,14 +93,13 @@ python3 -m pip install --upgrade --user pip
 python3 -m pip install --upgrade --user setuptools wheel setuptools-scm[toml]
 
 # To install the modules it also needs GlideinWMS Frontend, which is in the OSG repository.
-# Assuming the use of OSG 3.5 that supports both GSI and tokens, here is a brief summary of the setup:
+# Assuming the use of OSG 3.6 that supports both GSI and tokens, here is a brief summary of the setup:
 yum install -y yum-priorities
-yum install -y https://repo.opensciencegrid.org/osg/3.5/osg-3.5-el7-release-latest.rpm
-# HTCondor 8.9.x or 9.x, required by GlideinWMS, is in the osg-upcoming repository. It should be enabled to find the dependency
-# GlideinWMS 3.9.x is in osg-contrib. The repository should be enabled to find the dependency
-# In both the following files set: enabled=1
-vi /etc/yum.repos.d/osg-upcoming.repo
-vi /etc/yum.repos.d/osg-contrib.repo
+yum install -y https://repo.opensciencegrid.org/osg/3.6/osg-3.6-el7-release-latest.rpm
+# HTCondor 9.0.x, required by GlideinWMS, is in the osg repository.
+# GlideinWMS 3.10.x is in osg repository.
+# There is the package "rrdtool" required by GlideinWMS exists in slf-primary and osg repositories,
+# the version we need is in osg repository, so we need to disable slf-primary to install GlideinWMS.
 # Change the Epel repository priority to make sure that comes after the OSG repositories, which are 98. Make sure that epel has:
 priority=99
 vi /etc/yum.repos.d/epel.repo
@@ -108,7 +111,7 @@ The complete version of the GlideinWMS installation instructions is available [h
 A minimal GlideinWMS installation for Decision Engine is the following:
 
 ```
-yum --enablerepo=osg-development -y install glideinwms-vofrontend-libs \
+yum --disablerepo=slf-primary -y install glideinwms-vofrontend-libs \
     glideinwms-vofrontend-glidein voms-clients-cpp osg-ca-certs \
     fetch-crl vo-client glideinwms-minimal-condor glideinwms-userschedd \
     glideinwms-usercollector glideinwms-vofrontend-core \
