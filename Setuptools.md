@@ -2,6 +2,8 @@
 
 This document is focused on sustainable practices for python packaging as of Jan 2021.
 
+Reminder, you should not be doing this as root.
+
 The majority of systems deployed at FNAL use python-3.6 as their default python 3 implementation.  As a result, elements of PEP-518, PEP-621, and PEP-631 are supported.  However, the complete integration of `pyproject.toml` is not complete on python-3.6.
 
 ## Metadata
