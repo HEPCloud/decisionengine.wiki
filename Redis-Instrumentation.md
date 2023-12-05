@@ -25,7 +25,7 @@ You can run the exporter like so
 ```
 cd redis_exporter
 ./redis_exporter &
-'''
+```
 
 The metrics can be found by running this command
 ```
