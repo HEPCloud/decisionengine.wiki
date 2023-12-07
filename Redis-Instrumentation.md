@@ -5,9 +5,8 @@ First, clone the repository
 git clone https://github.com/oliver006/redis_exporter.git
 ```
 
-Add the following path into this location if not already there
+Add the following path into "/etc/profile" if not already there
 ```
-vim /etc/profile
 export PATH=/usr/local/go/bin:$PATH
 ```
 
