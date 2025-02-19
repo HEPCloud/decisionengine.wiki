@@ -55,8 +55,9 @@ python3 -m pip install --upgrade --prefix=/usr pip
 python3 -m pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml]
 # Install Git and the Python modules via pip
 dnf install -y git
-su decisionengine -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git'
-su decisionengine -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git'
+su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
+su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
+# Double check that pip added $HOME/.local/bin to the PATH of user decisionengine
 ```
 
 Set up PostgreSQL and Redis
@@ -67,7 +68,7 @@ Postgresql is installed by the requirements RPM:
 
 1. Enable postgresql 
 ```sh
-systemctl enable postgresql-12
+systemctl enable postgresql
 ```
 2. Init db 
 ```sh
