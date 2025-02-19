@@ -1,58 +1,79 @@
-To run decisionengine from the development tree or installing it via `pip` please see https://github.com/HEPCloud/decisionengine/blob/master/DEVELOPMENT.md
+To run decisionengine from the development tree or install it via `pip` please see https://github.com/HEPCloud/decisionengine/blob/master/DEVELOPMENT.md
 
-Alternatively you can do an initial installation of decisionengine, and decisionengine_modules, using the RPMs, like operators would.
-Then you can build new RPMs from your code and update the installed ones.
-- The initial installation must be performed as root and is documented in https://hepcloud.github.io/decisionengine/install.html (and below until the referenced document is updated)
-- RPM building must happen as non privileged user and is documented in https://github.com/HEPCloud/decisionengine/blob/master/DEVELOPMENT.md
-- The RPMs will be in the dist folder and can be updated by root:
-  ```
-  rpm -U <all file names space separated> 
-  ```
+The official release installation documents are on <https://hepcloud.github.io/decisionengine/>.
 
+Here are instructions for the new Decision Engine 2.0.x installation procedures.
+
+Dependency RPMs are available in the Fermilab YUM repo or can be built with the provided script.
+These will install Postgres and other requirements.
 
 
 
 Decision Engine installation
 ============================
 
-Decision engine uses postgresql database back-end.
+Decision Engine uses Postgresql database back-end, installed as a requirement.
 
-You need to install first postgresql and then the Decision engine framework (decisionengine) and install and add the standard channels (decisionengine_modules). 
 
-Install postgresql
-==================
 
-Default postgresql installed on RH7 is 9.2 which is outdated. Suggest to remove it and install 12 instead :
+Install Decision Engine and the standard modules
+================================================
 
-1. Remove old PostgreSQL
+These instructions are to be executed by root for a system installation.
+
+1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date. 
 ```sh
-# CentOS 7
-yum erase -y postgresql*
+# Possible OSG versions: 24, 23, 24-upcoming
+OSG_VERSION=24
+# YUM repo for Decision Engine
+GWMS_REPO=osg-development
+dnf install -y epel-release yum-utils sed
+dnf config-manager --set-enabled crb
+/bin/sed -i '/^enabled=1/a priority=99' /etc/yum.repos.d/epel.repo
+dnf -y install "https://repo.osg-htc.org/osg/$OSG_VERSION-main/osg-$OSG_VERSION-main-el9-release-latest.rpm"
 
-# CentOS 8
-dnf module -y disable postgresql
-```   
-2. Install postgresql 12
-```sh
-# CentOS 7
-yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-yum install -y postgresql12 postgresql12-server 
-
-# CentOS 8
-dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-dnf install -y postgresql12 postgresql12-server
-
-# optional, also: postgresql12-devel 
+dnf install -y --enablerepo="$GWMS_REPO" decisionengine-deps decisionengine-modules-deps
 ```
-3. Enable postgresql 
+
+2. Setup the decision engine yum repositories
+```sh
+wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
+wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud-dev.repo
+```
+Note the above repos are only accessible on the site of Fermilab.  There is an alternative place on github
+to get the rpms if you are off site.
+
+3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
+```sh
+dnf install -y --enablerepo="$GWMS_REPO" decisionengine-deps decisionengine-modules-deps
+```
+
+4. Install the required Python packages (these are taken from setup.py)
+```sh
+# Update pip
+python3 -m pip install --upgrade --prefix=/usr pip
+python3 -m pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml]
+# Install Git and the Python modules via pip
+dnf install -y git
+su decisionengine -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git'
+su decisionengine -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git'
+```
+
+Set up PostgreSQL and Redis
+===========================
+
+Postgresql is installed by the requirements RPM:
+
+
+1. Enable postgresql 
 ```sh
 systemctl enable postgresql-12
 ```
-4. Init db 
+2. Init db 
 ```sh
  /usr/pgsql-12/bin/postgresql-12-setup initdb
 ```
-5. edit `/var/lib/pgsql/12/data/pg_hba.conf` like so:
+3. edit `/var/lib/pgsql/12/data/pg_hba.conf` like so:
 ```sh
 [root@fermicloud371 ~]# diff  /var/lib/pgsql/12/data/pg_hba.conf~ /var/lib/pgsql/12/data/pg_hba.conf 
 80c80
@@ -70,11 +91,11 @@ systemctl enable postgresql-12
 ```
 (that is setting authentication method is `trust`) 
 
-6. start database 
+4. start database 
 ```sh
 systemctl start postgresql-12
 ```
-7. create decisionengine 
+5. create decisionengine 
 ```sh
 createdb -U postgres decisionengine
 ```
@@ -87,82 +108,14 @@ export PG_VERSION=12
 export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
 ```
 
-8. Start message broker (redis)
+6. Start message broker (redis)
 
 https://github.com/HEPCloud/decisionengine/blob/master/doc/source/redis.rst
 
-Install decision engine and the standard modules
-================================================
 
-These instructions are to be executed by root for a system installation.
+Test
+====
 
-1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date. 
-```sh
-yum install -y http://ftp.scientificlinux.org/linux/scientific/7x/repos/x86_64/yum-conf-softwarecollections-2.0-1.el7.noarch.rpm
-yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-# gcc, swig and make are needed for dependencies (jsonnet)
-yum -y install python3 python3-pip python3-setuptools python3-wheel \
-    gcc gcc-c++ make \
-    python3-devel swig openssl-devel git rpm-build
-python3 -m pip install --upgrade --prefix=/usr pip
-python3 -m pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml]
-
-# To install the modules you will also need GlideinWMS Frontend, which is in the OSG repository.
-# Assuming the use of OSG 3.5 that supports both GSI and tokens, here is a brief summary of the setup:
-yum install -y yum-priorities
-yum install -y https://repo.opensciencegrid.org/osg/3.5/osg-3.5-el7-release-latest.rpm
-# HTCondor 8.9.x or 9.x, required by GlideinWMS, is in the osg-upcoming repository. It should be enabled to find the dependency
-# GlideinWMS 3.9.x is in osg-contrib. The repository should be enabled to find the dependency
-# In both the following files set: enabled=1
-vi /etc/yum.repos.d/osg-upcoming.repo
-vi /etc/yum.repos.d/osg-contrib.repo
-# Change the Epel repository priority to make sure that comes after the OSG repositories, which are 98. Make sure that epel has:
-priority=99
-vi /etc/yum.repos.d/epel.repo
-``` 
-The complete version of the GlideinWMS installation instructions is available [here](https://opensciencegrid.org/docs/other/install-gwms-frontend/)
-A basic installation that should work is the following:
-```sh
-yum install glideinwms-vofrontend
-```
-Note that from 2.0 release and onwards the decisionengine_modules rpm yum install will pull in the 2 glideinwms rpms it needs plus all their dependencies and installing the top level glideinwms-vofrontend rpm separately is no longer necessary.
-
-2. Setup the decision engine yum repositories
-```sh
-wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
-wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud-dev.repo
-```
-Note the above repos are only accessible on the site of Fermilab.  There is an alternative place on github
-to get the rpms if you are off site.
-
-3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
-```sh
-yum install decisionengine
-yum install decisionengine_modules
-# The modules RPM was renamed. For versions <1.7 use instead
-yum install decisionengine-standard-library
-```
-4. Install the required Python packages (these are taken from setup.py)
-```sh
-# from decisionengine
-python3 -m pip install jsonnet tabulate toposort structlog
-python3 -m pip install wheel DBUtils sqlalchemy
-python3 -m pip install pandas==1.1.5 numpy==1.19.5
-python3 -m pip install "psycopg2-binary >= 2.8.6; platform_python_implementation == 'CPython'"
-python3 -m pip install "psycopg2cffi >= 2.9.0; platform_python_implementation == 'PyPy'"
-# from decisionengine_modules
-python3 -m pip install boto3 google_auth google-api-python-client
-python3 -m pip install gcs-oauth2-boto-plugin
-# Condor should be already there from the RPM, if not add: python3 -m pip install htcondor
-# bill-calculator-hep is only for versions >= 1.7
-python3 -m pip install bill-calculator-hep
-python3 -m pip install psutil
-
-# The following are additional requirements for v1.6 and earlier
-python3 -m pip install boto packaging
-# This is not in pypi
-python3 -m pip install https://test-files.pythonhosted.org/packages/f4/a5/17a14b4ef85bc412a0ddb771771de3f562430328b0d83da6091a4131bb26/bill_calculator_hep_mapsacosta-0.0.10-py3-none-any.whl
-```
 
 `decisionengine --help` should print the help message
 
