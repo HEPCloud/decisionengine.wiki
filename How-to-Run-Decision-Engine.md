@@ -45,7 +45,8 @@ to get the RPMs if you are off-site.
 3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
 ```sh
 DE_REPO=ssi-hepcloud-dev
-dnf install -y --enablerepo="$DE_REPO" decisionengine-deps decisionengine-modules-deps
+dnf install -y --enablerepo="$DE_REPO" decisionengine-onenode
+# Individual packages are: decisionengine-deps (framework req) decisionengine-modules-deps (modules req) decisionengine-standalone (+httpd)
 ```
 
 4. Install the required Python packages (these are taken from setup.py)
