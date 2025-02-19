@@ -32,7 +32,6 @@ dnf config-manager --set-enabled crb
 /bin/sed -i '/^enabled=1/a priority=99' /etc/yum.repos.d/epel.repo
 dnf -y install "https://repo.osg-htc.org/osg/$OSG_VERSION-main/osg-$OSG_VERSION-main-el9-release-latest.rpm"
 
-dnf install -y --enablerepo="$GWMS_REPO" decisionengine-deps decisionengine-modules-deps
 ```
 
 2. Setup the decision engine yum repositories
@@ -45,7 +44,8 @@ to get the rpms if you are off site.
 
 3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
 ```sh
-dnf install -y --enablerepo="$GWMS_REPO" decisionengine-deps decisionengine-modules-deps
+DE_REPO=ssi-hepcloud
+dnf install -y --enablerepo="$DE_REPO" decisionengine-deps decisionengine-modules-deps
 ```
 
 4. Install the required Python packages (these are taken from setup.py)
