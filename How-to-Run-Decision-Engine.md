@@ -63,7 +63,7 @@ su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_m
 Set up PostgreSQL and Redis
 ===========================
 
-Postgresql is installed by the requirements RPM:
+Postgresql is installed by the requirements RPM (PostgreSQL 13):
 
 
 1. Enable postgresql 
@@ -72,11 +72,11 @@ systemctl enable postgresql
 ```
 2. Init db 
 ```sh
- /usr/pgsql-12/bin/postgresql-12-setup initdb
+postgresql-setup --initdb
 ```
-3. edit `/var/lib/pgsql/12/data/pg_hba.conf` like so:
+3. edit `/var/lib/pgsql/data/pg_hba.conf` to set the authentication method to `trust`, e.g.:
 ```sh
-[root@fermicloud371 ~]# diff  /var/lib/pgsql/12/data/pg_hba.conf~ /var/lib/pgsql/12/data/pg_hba.conf 
+[root@dehost ~]# diff  /var/lib/pgsql/data/pg_hba.conf~ /var/lib/pgsql/data/pg_hba.conf 
 80c80
 < local   all             all                                     peer
 ---
@@ -90,20 +90,27 @@ systemctl enable postgresql
 ---
 > host    all             all             ::1/128                 trust
 ```
-(that is setting authentication method is `trust`) 
+(difference of the correct file from the default one - `pg_hba.conf~`) 
 
-4. start database 
+4. Fix the PostgreSQL installation. Not sure why, but the run directory was missing and causing the startup to fail. 
 ```sh
-systemctl start postgresql-12
+# Without this the systemctl start was failing and the error was in /var/lib/pgsql/data/log/postgresql-*.log
+mkdir -p /var/run/postgresql
+chown postgres: /var/run/postgresql
 ```
-5. create decisionengine 
+5. start and enable the database 
+```sh
+systemctl start postgresql
+systemctl enable postgresql
+```
+6. create decisionengine 
 ```sh
 createdb -U postgres decisionengine
 ```
 
-The schema and the connection will be created and configured during the Decision engine framework installation.
+The schema and the connection will be created and configured during the Decision Engine framework initialization.
 
-To use the database you have to add it to the environment:
+RHEL provides also other PostgreSQL versions via streams. To use the database you have to add it to the environment:
 ```sh
 export PG_VERSION=12
 export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
