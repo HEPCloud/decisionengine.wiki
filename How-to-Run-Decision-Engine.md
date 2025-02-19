@@ -39,12 +39,12 @@ dnf -y install "https://repo.osg-htc.org/osg/$OSG_VERSION-main/osg-$OSG_VERSION-
 wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
 wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud-dev.repo
 ```
-Note the above repos are only accessible on the site of Fermilab.  There is an alternative place on github
-to get the rpms if you are off site.
+Note the above repos are only accessible within Fermilab.  There is an alternative place on github
+to get the RPMs if you are off-site.
 
 3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
 ```sh
-DE_REPO=ssi-hepcloud
+DE_REPO=ssi-hepcloud-dev
 dnf install -y --enablerepo="$DE_REPO" decisionengine-deps decisionengine-modules-deps
 ```
 
@@ -70,7 +70,7 @@ Postgresql is installed by the requirements RPM (PostgreSQL 13):
 ```sh
 systemctl enable postgresql
 ```
-2. Init db 
+2. Init PostgreSQL db 
 ```sh
 postgresql-setup --initdb
 ```
@@ -98,10 +98,9 @@ postgresql-setup --initdb
 mkdir -p /var/run/postgresql
 chown postgres: /var/run/postgresql
 ```
-5. start and enable the database 
+5. Start postgresqle 
 ```sh
 systemctl start postgresql
-systemctl enable postgresql
 ```
 6. create decisionengine 
 ```sh
@@ -110,21 +109,22 @@ createdb -U postgres decisionengine
 
 The schema and the connection will be created and configured during the Decision Engine framework initialization.
 
-RHEL provides also other PostgreSQL versions via streams. To use the database you have to add it to the environment:
+RHEL also provides other PostgreSQL versions via streams. These may require changes to environment variables like PG_VERSION and PATH to use the database.
+
+
+7. Start message broker (redis). See https://github.com/HEPCloud/decisionengine/blob/master/doc/source/redis.rst. In short:
 ```sh
-export PG_VERSION=12
-export PATH="/usr/pgsql-${PG_VERSION}/bin:~/.local/bin:$PATH"
+yum rm iptables-legacy
+yum install iptables-nft
+podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --loglevel warning
+# pick the docker.io/library registry
 ```
-
-6. Start message broker (redis)
-
-https://github.com/HEPCloud/decisionengine/blob/master/doc/source/redis.rst
 
 
 Test
 ====
 
-
+To run decisionengine you must be the decisionengine user (`su -s /bin/bash - decisionengine`).
 `decisionengine --help` should print the help message
 
 
@@ -165,6 +165,10 @@ Start decision engine
 Start the service
 ```sh
 systemctl start decisionengine
+# or 
+su -s /bin/bash - decisionengine
+export PATH="~/.local/bin:$PATH"
+decisionengine --no-webserver
 
 ```
 
