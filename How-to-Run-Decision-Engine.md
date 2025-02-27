@@ -66,7 +66,7 @@ These are here only for reference. Should not be used
 # The script performs the following - NO NEED TO RUN THESE COMMANDS IF YOU USED THE SCRIPT
 # Update pip
 su -s /bin/bash -c 'pip install --upgrade --prefix=/usr pip' - decisionengine
-su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] package' - decisionengine
+su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] packaging' - decisionengine
 # Install the Python modules via pip
 su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
 su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
