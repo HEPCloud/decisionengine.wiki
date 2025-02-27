@@ -52,8 +52,8 @@ dnf install -y --enablerepo="$DE_REPO" decisionengine-onenode
 4. Install the required Python packages (these are taken from setup.py)
 ```sh
 # Update pip
-python3 -m pip install --upgrade --prefix=/usr pip
-python3 -m pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml]
+su -s /bin/bash -c 'pip install --upgrade --prefix=/usr pip' - decisionengine
+su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] package' - decisionengine
 # Install Git and the Python modules via pip
 dnf install -y git
 su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
