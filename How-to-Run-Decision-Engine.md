@@ -58,15 +58,16 @@ decisionengine-install-python
 # decisionengine-install-python --help 
 
 # Double check that pip added $HOME/.local/bin to the PATH of user decisionengine
-
-# The script performs the following - NO NEED TO RUN THESE COMMANDS IF YOU USED THE SCRIPT
-# Update pip
-su -s /bin/bash -c 'pip install --upgrade --prefix=/usr pip' - decisionengine
-su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] package' - decisionengine
-# Install the Python modules via pip
-su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
-su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
 ```
+#```
+## The script performs the following - NO NEED TO RUN THESE COMMANDS IF YOU USED THE SCRIPT
+## Update pip
+#su -s /bin/bash -c 'pip install --upgrade --prefix=/usr pip' - decisionengine
+#su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] package' - decisionengine
+## Install the Python modules via pip
+#su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
+#su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
+#```
 
 5. Start and enable HTCondor
 ```sh
