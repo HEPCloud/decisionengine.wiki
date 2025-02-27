@@ -46,7 +46,7 @@ to get the RPMs if you are off-site.
 ```sh
 DE_REPO=ssi-hepcloud-dev
 dnf install -y --enablerepo="$DE_REPO" decisionengine-onenode
-# Individual packages are: decisionengine-deps (framework req) decisionengine-modules-deps (modules req) decisionengine-standalone (+httpd)
+# Individual packages are: decisionengine-deps (framework req) decisionengine-modules-deps (modules req) decisionengine-standalone (2 deps+httpd)
 ```
 
 4. Install the required Python packages (these are taken from setup.py)
@@ -67,6 +67,31 @@ su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setupto
 su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
 su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
 ```
+
+5. Start and enable HTCondor
+```sh
+systemctl start condor
+systemctl enable condor
+```
+
+Fix the GlideinWMS Frontend instllation
+=======================================
+We will make HEPCloud's Decision Engine using some GlideinWMS libraries but independent from the Frontend.
+The codebases, though, are still intertwined, so there are some adjustments needed to the GlideinWMS installation.
+
+Create the condor password and change to decisionengine the ownership of the frontend directories:
+```sh
+# Create or copy the FRONTEND condor password file
+# If POOL is not there, do start condor (systemctl start condor)
+pushd  /etc/condor/passwords.d/
+cp POOL FRONTEND
+cp FRONTEND /var/lib/gwms-frontend/passwords.d/
+popd
+chown -R decisionengine: /var/lib/gwms-frontend
+chown -R decisionengine: /etc/gwms-frontend
+# The permission of /var/lib/gwms-frontend/passwords.d/FRONTEND should be 0600
+```
+
 
 Set up PostgreSQL and Redis
 ===========================
