@@ -199,6 +199,15 @@ SQLAlchemy will create any tablespace objects it requires automatically.
 Start decision engine
 =====================
 
+Start everything else needed (you may have started some already):
+```sh
+systemctl start httpd
+systemctl enable httpd
+systemctl start condor
+systemctl enable condor
+systemctl start postgresql
+systemctl enable postgresql
+```
 
 Start the service
 ```sh
