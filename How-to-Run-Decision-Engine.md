@@ -51,14 +51,21 @@ dnf install -y --enablerepo="$DE_REPO" decisionengine-onenode
 
 4. Install the required Python packages (these are taken from setup.py)
 ```sh
+decisionengine-install-python
+# This shell script (included in decisionengine-deps) installs the Decision Engine Python code.
+# You can run it as root or as the decisionengine user
+# To see all the options:
+# decisionengine-install-python --help 
+
+# Double check that pip added $HOME/.local/bin to the PATH of user decisionengine
+
+# The script performs the following - NO NEED TO RUN THESE COMMANDS IF YOU USED THE SCRIPT
 # Update pip
 su -s /bin/bash -c 'pip install --upgrade --prefix=/usr pip' - decisionengine
 su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] package' - decisionengine
-# Install Git and the Python modules via pip
-dnf install -y git
+# Install the Python modules via pip
 su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
 su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
-# Double check that pip added $HOME/.local/bin to the PATH of user decisionengine
 ```
 
 Set up PostgreSQL and Redis
