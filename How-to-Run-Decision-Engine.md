@@ -158,8 +158,8 @@ RHEL also provides other PostgreSQL versions via streams. These may require chan
 
 7. Start message broker (redis). See https://github.com/HEPCloud/decisionengine/blob/master/doc/source/redis.rst. In short:
 ```sh
-yum rm iptables-legacy
-yum install iptables-nft
+dnf rm iptables-legacy
+dnf install iptables-nft
 podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --loglevel warning
 # pick the docker.io/library registry
 ```
