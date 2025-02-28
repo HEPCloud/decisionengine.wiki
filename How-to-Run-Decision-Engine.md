@@ -61,7 +61,7 @@ decisionengine-install-python
 ```
 
 <!--
-These are here only for reference. Should not be used
+These commands are here only for reference. Should not be used
 ```
 # The script performs the following - NO NEED TO RUN THESE COMMANDS IF YOU USED THE SCRIPT
 # Update pip
@@ -77,6 +77,12 @@ su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_m
 ```sh
 systemctl start condor
 systemctl enable condor
+```
+
+6. Optionally install these extra packages
+```sh
+# htgettoken - if you need it to generate SciTokens
+dnf -y install htgettoken
 ```
 
 Fix the GlideinWMS Frontend instllation
