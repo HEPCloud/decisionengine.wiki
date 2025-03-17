@@ -85,20 +85,17 @@ systemctl enable condor
 dnf -y install htgettoken
 ```
 
-Fix the GlideinWMS Frontend instllation
+Fix the GlideinWMS Frontend installation
 =======================================
-We will make HEPCloud's Decision Engine using some GlideinWMS libraries but independent from the Frontend.
-The codebases, though, are still intertwined, so there are some adjustments needed to the GlideinWMS installation.
+We will make HEPCloud's Decision Engine independent from the Frontend and only use some GlideinWMS libraries.
+At the moment though, the codebases are still intertwined, so there are some adjustments needed to the GlideinWMS installation.
 
-Create the condor password and change to decisionengine the ownership of the frontend directories:
+Create the condor password file and change to `decisionengine` the ownership of the frontend directories:
 ```sh
 # Create or copy the FRONTEND condor password file
-# If POOL is not there, do start condor (systemctl start condor)
-pushd  /etc/condor/passwords.d/
-cp POOL FRONTEND
-cp FRONTEND /var/lib/gwms-frontend/passwords.d/
-popd
-chown -R decisionengine: /var/lib/gwms-frontend
+openssl rand -base64 64 | /usr/sbin/condor_store_cred -u "frontend@${fqdn_hostname}" -f "/etc/condor/passwords.d/FRONTEND" add > /dev/null 2>&1
+/bin/cp /etc/condor/passwords.d/FRONTEND /var/lib/gwms-frontend/passwords.d/FRONTEND
+chown -R decisionengine: /var/lib/gwms-frontend   # This includes: chown decisionengine: /var/lib/gwms-frontend/passwords.d/FRONTEND
 chown -R decisionengine: /etc/gwms-frontend
 # The permission of /var/lib/gwms-frontend/passwords.d/FRONTEND should be 0600
 ```
