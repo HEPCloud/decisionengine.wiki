@@ -93,6 +93,23 @@ At the moment though, the codebases are still intertwined, so there are some adj
 Create the condor password file and change to `decisionengine` the ownership of the frontend directories:
 ```sh
 # Create or copy the FRONTEND condor password file
+# The password file depends on the GlideinWMS version you use. Before 3.10.11 and in 3.11.0, the password file must be in the
+# Frontend directory: /var/lib/gwms-frontend/passwords.d/FRONTEND, replace name and path in the instructions below
+# Instructions for Decision Engine version >=2.0.6 and GlideinWMS versions >=3.10.11 or >=3.11.1
+# You need to know the Decision Engine user name and home directory
+DE_USER=decisionengine
+DE_HOME=/var/lib/decisionengine 
+pass_fname=${DE_USER^^}
+# You can change the subject to recognize where the Glideins are coming from, e.g. "decisionengine_itb@${fqdn_hostname}"
+openssl rand -base64 64 | /usr/sbin/condor_store_cred -u "decisionengine@${fqdn_hostname}" -f "/etc/condor/passwords.d/${pass_fname}" add > /dev/null 2>&1
+/bin/cp /etc/condor/passwords.d/${pass_fname} $DE_HOME/passwords.d/${pass_fname}
+chown $DE_USER: $DE_HOME/passwords.d/${pass_fname}
+# The permission of $DE_HOME/passwords.d/${pass_fname} should be 0600
+# Make sure the decisionengine user ($DE_USER) is in the glidein group
+chown -R $DE_USER: /etc/gwms-frontend
+
+Instructions for GlideinWMS versions <=3.10.10 and 3.11.0
+# Create or copy the FRONTEND condor password file
 openssl rand -base64 64 | /usr/sbin/condor_store_cred -u "frontend@${fqdn_hostname}" -f "/etc/condor/passwords.d/FRONTEND" add > /dev/null 2>&1
 /bin/cp /etc/condor/passwords.d/FRONTEND /var/lib/gwms-frontend/passwords.d/FRONTEND
 chown -R decisionengine: /var/lib/gwms-frontend   # This includes: chown decisionengine: /var/lib/gwms-frontend/passwords.d/FRONTEND
