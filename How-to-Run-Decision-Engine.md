@@ -73,10 +73,13 @@ su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_m
 ```
 -->
 
-5. Start and enable HTCondor
+5. Start and enable HTCondor and httpd
 ```sh
 systemctl start condor
 systemctl enable condor
+
+systemctl start httpd
+systemctl enable httpd
 ```
 
 6. Optionally install these extra packages
@@ -95,7 +98,7 @@ Create the condor password file and change to `decisionengine` the ownership of 
 # Create or copy the FRONTEND condor password file
 # The password file depends on the GlideinWMS version you use. Before 3.10.11 and in 3.11.0, the password file must be in the
 # Frontend directory: /var/lib/gwms-frontend/passwords.d/FRONTEND, replace name and path in the instructions below
-# Instructions for Decision Engine version >=2.0.6 and GlideinWMS versions >=3.10.11 or >=3.11.1
+# Instructions for Decision Engine version >2.0.6 and GlideinWMS versions >=3.10.11 or >=3.11.1
 # You need to know the Decision Engine user name and home directory
 DE_USER=decisionengine
 DE_HOME=/var/lib/decisionengine 
