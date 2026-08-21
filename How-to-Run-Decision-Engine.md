@@ -143,6 +143,8 @@ RHEL also provides other PostgreSQL versions via streams. These may require chan
 # Make sure not to have the legacy firewall which is incompatible with Podman
 dnf rm iptables-legacy
 dnf install iptables-nft
+# Install Podman if missing
+dnf install -y podman
 # Start redis from the container
 podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --loglevel warning
 # pick the docker.io/library registry
