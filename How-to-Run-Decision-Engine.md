@@ -6,8 +6,9 @@ Here are instructions for the new Decision Engine 2.0.x (version >= 2.0.6) insta
 Older 2.0.x version required more manual steps and you can see them at the end of this document.
 
 Dependency RPMs are available in the OSG 24 or 25 YUM repo or can be built with the provided script.
-These will install Postgres and other requirements and the `decisionengine-install-python` script to install the Python code and its requirements.
+These RPMs will install Postgres and other requirements and the `decisionengine-install-python` script to install the Python code and its requirements.
 
+The reference platform is AlmaLinux 9 (RHEL9) and Python 3.9. This code uses GlideinWMS 3.10.x. Python 3.12 is also supported. RHEL8 is also supported and RHEL10 will be supported in v2.1.x (which will use GlideinWMS 3.11.x). 
 
 
 Decision Engine installation
@@ -24,7 +25,7 @@ These instructions are to be executed by root for a system installation. Assumin
 
 1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date. 
 ```sh
-# Possible OSG versions: 24, 25, 26
+# Possible OSG versions: 24, 25
 OSG_VERSION=24
 # YUM repo for Decision Engine
 GWMS_REPO=osg-development
@@ -277,9 +278,12 @@ systemctl restart decisionengine
 
 `de-client --status` should sho the active test channel
 
+---------------------------
 
-## Legacy instructions for pre 2.0.6 Decision Engine
+===========================
 
+OLD - Legacy instructions for pre 2.0.6 Decision Engine
+=======================================================
 
 Install Decision Engine and the standard modules
 ================================================
