@@ -2,10 +2,11 @@ To run decisionengine from the development tree or install it via `pip` please s
 
 The official release installation documents are on <https://hepcloud.github.io/decisionengine/>.
 
-Here are instructions for the new Decision Engine 2.0.x installation procedures.
+Here are instructions for the new Decision Engine 2.0.x (version >= 2.0.6) installation procedures.
+Older 2.0.x version required more manual steps and you can see them at the end of this document.
 
-Dependency RPMs are available in the Fermilab YUM repo or can be built with the provided script.
-These will install Postgres and other requirements.
+Dependency RPMs are available in the OSG 24 or 25 YUM repo or can be built with the provided script.
+These will install Postgres and other requirements and the `decisionengine-install-python` script to install the Python code and its requirements.
 
 
 
@@ -19,11 +20,11 @@ Decision Engine uses Postgresql database back-end, installed as a requirement.
 Install Decision Engine and the standard modules
 ================================================
 
-These instructions are to be executed by root for a system installation.
+These instructions are to be executed by root for a system installation. Assuming a RHEP9 compatible OS. Will work also for RHEL8. RHEL10 will be supported in v2.1.x.
 
 1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date. 
 ```sh
-# Possible OSG versions: 24, 23, 24-upcoming
+# Possible OSG versions: 24, 25, 26
 OSG_VERSION=24
 # YUM repo for Decision Engine
 GWMS_REPO=osg-development
@@ -34,22 +35,15 @@ dnf -y install "https://repo.osg-htc.org/osg/$OSG_VERSION-main/osg-$OSG_VERSION-
 
 ```
 
-2. Setup the decision engine yum repositories
+2. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
 ```sh
-wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
-wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud-dev.repo
-```
-Note the above repos are only accessible within Fermilab.  There is an alternative place on github
-to get the RPMs if you are off-site.
-
-3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
-```sh
-DE_REPO=ssi-hepcloud-dev
+# Use osg once the packages have been promoted
+DE_REPO=osg-development
 dnf install -y --enablerepo="$DE_REPO" decisionengine-onenode
 # Individual packages are: decisionengine-deps (framework req) decisionengine-modules-deps (modules req) decisionengine-standalone (2 deps+httpd)
 ```
 
-4. Install the required Python packages (these are taken from setup.py)
+3. Install the required Python packages (these are taken from setup.py)
 ```sh
 decisionengine-install-python
 # This shell script (included in decisionengine-deps) installs the Decision Engine Python code.
@@ -57,23 +51,10 @@ decisionengine-install-python
 # To see all the options:
 # decisionengine-install-python --help 
 
-# Double check that pip added $HOME/.local/bin to the PATH of user decisionengine
+# The script will add $HOME/.local/bin to the PATH of user decisionengine. Double check.
 ```
 
-<!--
-These commands are here only for reference. Should not be used
-```
-# The script performs the following - NO NEED TO RUN THESE COMMANDS IF YOU USED THE SCRIPT
-# Update pip
-su -s /bin/bash -c 'pip install --upgrade --prefix=/usr pip' - decisionengine
-su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] packaging' - decisionengine
-# Install the Python modules via pip
-su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
-su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
-```
--->
-
-5. Start and enable HTCondor and httpd
+4. Start and enable HTCondor and httpd
 ```sh
 systemctl start condor
 systemctl enable condor
@@ -82,7 +63,7 @@ systemctl start httpd
 systemctl enable httpd
 ```
 
-6. Optionally install these extra packages
+5. Optionally install these extra packages
 ```sh
 # htgettoken - if you need it to generate SciTokens
 dnf -y install htgettoken
@@ -93,31 +74,11 @@ Fix the GlideinWMS Frontend installation
 We will make HEPCloud's Decision Engine independent from the Frontend and only use some GlideinWMS libraries.
 At the moment though, the codebases are still intertwined, so there are some adjustments needed to the GlideinWMS installation.
 
-Create the condor password file and change to `decisionengine` the ownership of the frontend directories:
+Change to `decisionengine` the ownership of the frontend directories:
 ```sh
-# Create or copy the FRONTEND condor password file
-# The password file depends on the GlideinWMS version you use. Before 3.10.11 and in 3.11.0, the password file must be in the
-# Frontend directory: /var/lib/gwms-frontend/passwords.d/FRONTEND, replace name and path in the instructions below
-# Instructions for Decision Engine version >2.0.6 and GlideinWMS versions >=3.10.11 or >=3.11.1
-# You need to know the Decision Engine user name and home directory
-DE_USER=decisionengine
-DE_HOME=/var/lib/decisionengine 
-pass_fname=${DE_USER^^}
-# You can change the subject to recognize where the Glideins are coming from, e.g. "decisionengine_itb@${fqdn_hostname}"
-openssl rand -base64 64 | /usr/sbin/condor_store_cred -u "decisionengine@${fqdn_hostname}" -f "/etc/condor/passwords.d/${pass_fname}" add > /dev/null 2>&1
-/bin/cp /etc/condor/passwords.d/${pass_fname} $DE_HOME/passwords.d/${pass_fname}
-chown $DE_USER: $DE_HOME/passwords.d/${pass_fname}
-# The permission of $DE_HOME/passwords.d/${pass_fname} should be 0600
 # Make sure the decisionengine user ($DE_USER) is in the glidein group
 chown -R $DE_USER: /etc/gwms-frontend
 
-Instructions for GlideinWMS versions <=3.10.10 and 3.11.0
-# Create or copy the FRONTEND condor password file
-openssl rand -base64 64 | /usr/sbin/condor_store_cred -u "frontend@${fqdn_hostname}" -f "/etc/condor/passwords.d/FRONTEND" add > /dev/null 2>&1
-/bin/cp /etc/condor/passwords.d/FRONTEND /var/lib/gwms-frontend/passwords.d/FRONTEND
-chown -R decisionengine: /var/lib/gwms-frontend   # This includes: chown decisionengine: /var/lib/gwms-frontend/passwords.d/FRONTEND
-chown -R decisionengine: /etc/gwms-frontend
-# The permission of /var/lib/gwms-frontend/passwords.d/FRONTEND should be 0600
 ```
 
 
@@ -135,8 +96,11 @@ systemctl enable postgresql
 ```sh
 postgresql-setup --initdb
 ```
-3. edit `/var/lib/pgsql/data/pg_hba.conf` to set the authentication method to `trust`, e.g.:
+3. Use the sed command or manually edit `/var/lib/pgsql/data/pg_hba.conf` to set the authentication method to `trust`, e.g.:
 ```sh
+# Option1 - sed:
+sed -e '/^local   all             all/s/peer/trust/' -e '/^host    all             all/s/ident/trust/' -i /var/lib/pgsql/data/pg_hba.conf
+# Option2 - manual edit:
 [root@dehost ~]# diff  /var/lib/pgsql/data/pg_hba.conf~ /var/lib/pgsql/data/pg_hba.conf 
 80c80
 < local   all             all                                     peer
@@ -159,11 +123,11 @@ postgresql-setup --initdb
 mkdir -p /var/run/postgresql
 chown postgres: /var/run/postgresql
 ```
-5. Start postgresqle 
+5. Start postgresql 
 ```sh
 systemctl start postgresql
 ```
-6. create decisionengine 
+6. Create the decisionengine database
 ```sh
 createdb -U postgres decisionengine
 ```
@@ -175,17 +139,18 @@ RHEL also provides other PostgreSQL versions via streams. These may require chan
 
 7. Start message broker (redis). See https://github.com/HEPCloud/decisionengine/blob/master/doc/source/redis.rst. In short:
 ```sh
+# Make sure not to have the legacy firewall which is incompatible with Podman
 dnf rm iptables-legacy
 dnf install iptables-nft
+# Start redis from the container
 podman run --name decisionengine-redis -p 127.0.0.1:6379:6379 -d redis:6 --loglevel warning
 # pick the docker.io/library registry
 ```
 
+Test the installation
+=====================
 
-Test
-====
-
-To run decisionengine you must be the decisionengine user (`su -s /bin/bash - decisionengine`).
+Decisionengine commands will run as the decisionengine user. To invoke the commands you can be root or switch to the decisionengine user (`su -s /bin/bash - decisionengine`).
 `decisionengine --help` should print the help message
 
 
@@ -311,3 +276,111 @@ systemctl restart decisionengine
 ```
 
 `de-client --status` should sho the active test channel
+
+
+## Legacy instructions for pre 2.0.6 Decision Engine
+
+
+Install Decision Engine and the standard modules
+================================================
+
+These instructions are to be executed by root for a system installation.
+
+1. Prerequisites setup. Make sure that the required yum repositories and some required packages (python3, gcc, ...) are installed and up to date. 
+```sh
+# Possible OSG versions: 24, 23, 24-upcoming
+OSG_VERSION=24
+# YUM repo for Decision Engine
+GWMS_REPO=osg-development
+dnf install -y epel-release yum-utils sed
+dnf config-manager --set-enabled crb
+/bin/sed -i '/^enabled=1/a priority=99' /etc/yum.repos.d/epel.repo
+dnf -y install "https://repo.osg-htc.org/osg/$OSG_VERSION-main/osg-$OSG_VERSION-main-el9-release-latest.rpm"
+
+```
+
+2. Setup the decision engine yum repositories
+```sh
+wget -O /etc/yum.repos.d/ssi-hepcloud.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud.repo
+wget -O /etc/yum.repos.d/ssi-hepcloud-dev.repo http://ssi-rpm.fnal.gov/hep/ssi-hepcloud-dev.repo
+```
+Note the above repos are only accessible within Fermilab.  There is an alternative place on github
+to get the RPMs if you are off-site.
+
+3. Install the decision engine (add `--enablerepo=ssi-hepcloud-dev` for the latest development version)
+```sh
+DE_REPO=ssi-hepcloud-dev
+dnf install -y --enablerepo="$DE_REPO" decisionengine-onenode
+# Individual packages are: decisionengine-deps (framework req) decisionengine-modules-deps (modules req) decisionengine-standalone (2 deps+httpd)
+```
+
+4. Install the required Python packages (these are taken from setup.py)
+```sh
+decisionengine-install-python
+# This shell script (included in decisionengine-deps) installs the Decision Engine Python code.
+# You can run it as root or as the decisionengine user
+# To see all the options:
+# decisionengine-install-python --help 
+
+# Double check that pip added $HOME/.local/bin to the PATH of user decisionengine
+```
+
+<!--
+These commands are here only for reference. Should not be used
+```
+# The script performs the following - NO NEED TO RUN THESE COMMANDS IF YOU USED THE SCRIPT
+# Update pip
+su -s /bin/bash -c 'pip install --upgrade --prefix=/usr pip' - decisionengine
+su -s /bin/bash -c 'pip install --upgrade --prefix=/usr setuptools wheel setuptools-scm[toml] packaging' - decisionengine
+# Install the Python modules via pip
+su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine.git' - decisionengine
+su -s /bin/bash -c 'pip install git+https://github.com/HEPCloud/decisionengine_modules.git' - decisionengine
+```
+-->
+
+5. Start and enable HTCondor and httpd
+```sh
+systemctl start condor
+systemctl enable condor
+
+systemctl start httpd
+systemctl enable httpd
+```
+
+6. Optionally install these extra packages
+```sh
+# htgettoken - if you need it to generate SciTokens
+dnf -y install htgettoken
+```
+
+Fix the GlideinWMS Frontend installation
+=======================================
+We will make HEPCloud's Decision Engine independent from the Frontend and only use some GlideinWMS libraries.
+At the moment though, the codebases are still intertwined, so there are some adjustments needed to the GlideinWMS installation.
+
+Create the condor password file and change to `decisionengine` the ownership of the frontend directories:
+```sh
+# Create or copy the FRONTEND condor password file
+# The password file depends on the GlideinWMS version you use. Before 3.10.11 and in 3.11.0, the password file must be in the
+# Frontend directory: /var/lib/gwms-frontend/passwords.d/FRONTEND, replace name and path in the instructions below
+# Instructions for Decision Engine version >2.0.6 and GlideinWMS versions >=3.10.11 or >=3.11.1
+# You need to know the Decision Engine user name and home directory
+DE_USER=decisionengine
+DE_HOME=/var/lib/decisionengine 
+pass_fname=${DE_USER^^}
+# You can change the subject to recognize where the Glideins are coming from, e.g. "decisionengine_itb@${fqdn_hostname}"
+openssl rand -base64 64 | /usr/sbin/condor_store_cred -u "decisionengine@${fqdn_hostname}" -f "/etc/condor/passwords.d/${pass_fname}" add > /dev/null 2>&1
+/bin/cp /etc/condor/passwords.d/${pass_fname} $DE_HOME/passwords.d/${pass_fname}
+chown $DE_USER: $DE_HOME/passwords.d/${pass_fname}
+# The permission of $DE_HOME/passwords.d/${pass_fname} should be 0600
+# Make sure the decisionengine user ($DE_USER) is in the glidein group
+chown -R $DE_USER: /etc/gwms-frontend
+
+Instructions for GlideinWMS versions <=3.10.10 and 3.11.0
+# Create or copy the FRONTEND condor password file
+openssl rand -base64 64 | /usr/sbin/condor_store_cred -u "frontend@${fqdn_hostname}" -f "/etc/condor/passwords.d/FRONTEND" add > /dev/null 2>&1
+/bin/cp /etc/condor/passwords.d/FRONTEND /var/lib/gwms-frontend/passwords.d/FRONTEND
+chown -R decisionengine: /var/lib/gwms-frontend   # This includes: chown decisionengine: /var/lib/gwms-frontend/passwords.d/FRONTEND
+chown -R decisionengine: /etc/gwms-frontend
+# The permission of /var/lib/gwms-frontend/passwords.d/FRONTEND should be 0600
+```
